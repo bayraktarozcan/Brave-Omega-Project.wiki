@@ -5,7 +5,7 @@
 
 # 📋 Policy Reference — Complete Registry Table
 
-Complete policy reference for Brave Omega v2.1.
+Complete policy reference for Brave Omega v2.1.1.
 
 ---
 
@@ -199,7 +199,7 @@ All 68 policies should show as **Active** (green checkmark).
 
 # 📋 Politika Başvurusu — Tam Kayıt Defteri Tablosu
 
-Brave Omega v2.1 için tam politika başvurusu.
+Brave Omega v2.1.1 için tam politika başvurusu.
 
 ---
 

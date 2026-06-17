@@ -63,7 +63,8 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 
 | Brave Omega | Brave Version | Chromium | Windows | Status |
 |-------------|---------------|----------|---------|--------|
-| **v2.1** *(current)* | 1.91.172 | 149 | 11 25H2 | ✅ Active |
+| **v2.1.1** *(current)* | 1.91.172 | 149 | 11 25H2 | ✅ Active |
+| v2.1 | 1.91.172 | 149 | 11 25H2 | 📦 Previous |
 | v2.0 | 1.91.172 | 149 | 11 25H2 | 📦 Previous |
 | v1.2.2 | 1.91.172 | 149 | 11 25H2 | 📦 Previous |
 | v1.2.1 | 1.91.172 | 149 | 11 25H2 | 📦 Previous |
@@ -71,7 +72,7 @@ Brave Omega builds that bridge — and keeps it current throughout the browser's
 | v1.1 | 1.91.168 | 149 | 11 25H2 | 📦 Previous |
 | v1.0 | 1.91.168 | 149 | 11 25H2 | 🔒 Archived |
 
-> **Latest Release:** [v2.1 - Multi-Level Policy Framework & Enhanced Enforcement](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/tag/v2.1)
+> **Latest Release:** [v2.1.1 — Fix dual Brave/Chromium version detection](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/tag/v2.1.1)
 
 ---
 
@@ -166,7 +167,8 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum |
 |-------------|--------------|----------|---------|-------|
-| **v2.1** *(güncel)* | 1.91.172 | 149 | 11 25H2 | ✅ Etkin |
+| **v2.1.1** *(güncel)* | 1.91.172 | 149 | 11 25H2 | ✅ Etkin |
+| v2.1 | 1.91.172 | 149 | 11 25H2 | 📦 Önceki |
 | v2.0 | 1.91.172 | 149 | 11 25H2 | 📦 Önceki |
 | v1.2.2 | 1.91.172 | 149 | 11 25H2 | 📦 Önceki |
 | v1.2.1 | 1.91.172 | 149 | 11 25H2 | 📦 Önceki |
@@ -174,7 +176,7 @@ Brave Omega o köprüyü inşa eder — ve tarayıcının yaşam döngüsü boyu
 | v1.1 | 1.91.168 | 149 | 11 25H2 | 📦 Önceki |
 | v1.0 | 1.91.168 | 149 | 11 25H2 | 🔒 Arşivlendi |
 
-> **Son Sürüm:** [v2.1 - Çok Seviyeli Politika Çerçevesi ve Gelişmiş Zorunlu Kılma](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/tag/v2.1)
+> **Son Sürüm:** [v2.1.1 — Brave/Chromium çift sürüm algılama düzeltmesi](https://github.com/bayraktarozcan/Brave-Omega-Project/releases/tag/v2.1.1)
 
 ---
 

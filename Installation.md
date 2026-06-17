@@ -5,7 +5,7 @@
 
 # 🔧 Installation — Complete Setup Guide
 
-Complete installation guide for Brave Omega v2.1.
+Complete installation guide for Brave Omega v2.1.1.
 
 ---
 
@@ -92,7 +92,7 @@ Navigate to `brave://policy` — all Essential level policies (30) should show *
 | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` | Session only | Current process | ✅ Better |
 | **`PowerShell -ExecutionPolicy Bypass -File ...`** *(used)* | **Single command** | **Child process only** | ✅ **Best — no persistence** |
 
-> **Brave Omega v2.1 uses the safest method:** `-ExecutionPolicy Bypass` as a launch flag — applies only to the child process, no registry changes, no attack surface.
+> **Brave Omega v2.1.1 uses the safest method:** `-ExecutionPolicy Bypass` as a launch flag — applies only to the child process, no registry changes, no attack surface.
 
 ---
 
@@ -164,10 +164,24 @@ Get-Item "HKCU:\Software\BraveSoftware\Update\ClientState\*" | ForEach-Object {
 ```
 BRAVE OMEGA PROJECT/
 │
-├── .gitignore                   # Git exclusion rules
+├── .gitignore                        # Git exclusion rules
+├── .gitattributes
+├── LICENSE                           MIT
+├── README.md                         Documentation (EN + TR)
+├── CHANGELOG.md                      Changelog
+├── CONTRIBUTING.md                   Contributing guide (EN + TR)
+├── SECURITY.md                       Security policy (EN + TR)
+├── index.html                        Landing page (GitHub Pages)
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yaml           Bug report template
+│   │   └── feature_request.yaml      Feature request template
+│   └── workflows/
+│       ├── admx-validate.ps1         ADMX validation script
+│       └── admx-validate.yml         ADMX validation pipeline
 └── Brave Omega/
-        BraveOmega-EN.ps1        # Main script — English interface
-        BraveOmega-TR.ps1        # Main script — Turkish interface
+        BraveOmega-EN.ps1             Main script — English interface
+        BraveOmega-TR.ps1             Main script — Turkish interface
 ```
 
 ---
@@ -188,7 +202,7 @@ BRAVE OMEGA PROJECT/
 
 # 🔧 Kurulum — Tam Kurulum Kılavuzu
 
-Brave Omega v2.1 için tam kurulum kılavuzu.
+Brave Omega v2.1.1 için tam kurulum kılavuzu.
 
 ---
 
@@ -275,7 +289,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-EN.ps1"
 | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` | Yalnızca oturum | Geçerli işlem | ✅ Daha iyi |
 | **`PowerShell -ExecutionPolicy Bypass -File ...`** *(kullanılan)* | **Tek komut** | **Yalnızca alt işlem** | ✅ **En iyi — kalıcılık yok** |
 
-> **Brave Omega v2.1 en güvenli yöntemi kullanır:** `-ExecutionPolicy Bypass` başlatma bayrağı olarak — yalnızca alt işlem için geçerlidir, kayıt defteri değişikliği yok, saldırı yüzeyi yok.
+> **Brave Omega v2.1.1 en güvenli yöntemi kullanır:** `-ExecutionPolicy Bypass` başlatma bayrağı olarak — yalnızca alt işlem için geçerlidir, kayıt defteri değişikliği yok, saldırı yüzeyi yok.
 
 ---
 
@@ -347,10 +361,24 @@ Get-Item "HKCU:\Software\BraveSoftware\Update\ClientState\*" | ForEach-Object {
 ```
 BRAVE OMEGA PROJECT/
 │
-├── .gitignore                   # Git dışlama kuralları
+├── .gitignore                        # Git dışlama kuralları
+├── .gitattributes
+├── LICENSE                           MIT
+├── README.md                         Belgelendirme (EN + TR)
+├── CHANGELOG.md                      Değişiklik günlüğü
+├── CONTRIBUTING.md                   Katkı rehberi (EN + TR)
+├── SECURITY.md                       Güvenlik politikası (EN + TR)
+├── index.html                        Açılış sayfası (GitHub Pages)
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yaml           Hata raporu şablonu
+│   │   └── feature_request.yaml      Özellik talebi şablonu
+│   └── workflows/
+│       ├── admx-validate.ps1         ADMX doğrulama betiği
+│       └── admx-validate.yml         ADMX doğrulama hattı
 └── Brave Omega/
-        BraveOmega-EN.ps1        # Ana betik — İngilizce arayüz
-        BraveOmega-TR.ps1        # Ana betik — Türkçe arayüz
+        BraveOmega-EN.ps1             Ana betik — İngilizce arayüz
+        BraveOmega-TR.ps1             Ana betik — Türkçe arayüz
 ```
 
 ---

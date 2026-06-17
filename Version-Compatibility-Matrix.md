@@ -13,7 +13,8 @@ Complete compatibility reference for Brave Omega versions.
 
 | Brave Omega | Brave Version | Chromium | Windows | Status | Release Date |
 |-------------|---------------|----------|---------|--------|--------------|
-| v2.1 | 1.91.172 | 149 | Windows 11 25H2 | ✅ Current | |
+| **v2.1.1** | 1.91.172 | 149 | Windows 11 25H2 | ✅ Current | 2026-06-17 |
+| v2.1 | 1.91.172 | 149 | Windows 11 25H2 | 📦 Previous | 2026-06-16 |
 | v2.0 | 1.91.172 | 149 | Windows 11 25H2 | 📦 Previous | |
 | v1.2.2 | 1.91.172 | 149.0.7827.115 | 11 25H2 | ✅ Active | 2026-06-13 |
 | v1.2.1 | 1.91.172 | 149.0.7827.115 | 11 25H2 | 📦 Previous | 2026-06-13 |
@@ -46,7 +47,7 @@ Every Brave Omega release is **explicitly pinned** to:
 
 ## Version Selection Guide
 
-### Use Current (v2.1) If:
+### Use Current (v2.1.1) If:
 - Running Brave 1.91.172 (latest stable)
 - Want latest security fixes and execution policy fix
 - Need simplified one-line execution workflow
@@ -152,7 +153,8 @@ Brave Omega sürümleri için tam uyumluluk referansı.
 
 | Brave Omega | Brave Sürümü | Chromium | Windows | Durum | Yayın Tarihi |
 |-------------|--------------|----------|---------|-------|--------------|
-| v2.1 | 1.91.172 | 149 | Windows 11 25H2 | ✅ Güncel | |
+| **v2.1.1** | 1.91.172 | 149 | Windows 11 25H2 | ✅ Güncel | 2026-06-17 |
+| v2.1 | 1.91.172 | 149 | Windows 11 25H2 | 📦 Önceki | 2026-06-16 |
 | v2.0 | 1.91.172 | 149 | Windows 11 25H2 | 📦 Önceki | |
 | v1.2.2 | 1.91.172 | 149.0.7827.115 | 11 25H2 | ✅ Etkin | 2026-06-13 |
 | v1.2.1 | 1.91.172 | 149.0.7827.115 | 11 25H2 | 📦 Önceki | 2026-06-13 |
@@ -185,7 +187,7 @@ Her Brave Omega sürümü **açıkça şunlara sabitlenmiştir**:
 
 ## Sürüm Seçim Kılavuzu
 
-### Güncel (v2.1) Kullan Eğer:
+### Güncel (v2.1.1) Kullan Eğer:
 - Brave 1.91.172 (en güncel kararlı) çalışıyorsa
 - En son güvenlik düzeltmelerini ve çalıştırma ilkesi düzeltmesini istiyorsanız
 - Basitleştirilmiş tek satırlık çalıştırma iş akışına ihtiyacınız varsa
