@@ -15,45 +15,109 @@ Complete policy reference for Brave Omega v2.1.
 |-------|----------|------|------|------------|
 | **1. Brave Only** | 13 Brave-specific | — | 13 | Base |
 | **2. Essential** ⭐ | 30 (13 + 17) | UsageStatsInSample | 30 | Includes Level 1 |
-| **3. Balanced** | 46 (30 + 16) | UsageStatsInSample | 46 | Includes Levels 1-2 |
-| **4. Strict** | 68 (46 + 22) | UsageStatsInSample | 68 | Includes Levels 1-3 |
+| **3. Balanced** | 49 (30 + 19) | UsageStatsInSample | 49 | Includes Levels 1-2 |
+| **4. Strict** | 68 (49 + 20) | UsageStatsInSample | 68 | Includes Levels 1-3 |
 
-## Core Policies (Essential Level)
+## Policy Reference by Level
 
-> Note: For the complete list of all 68 policies, see the PowerShell script source.
+> All 68 enterprise policies are listed below — no need to consult the script. Policies are organized by registry hive and hardening level.
 
-| # | Registry Key | Hive | Value | Effect |
-|---|--------------|------|-------|--------|
-| 1 | `UsageStatsInSample` | HKCU | `0` | Disables browser-level usage statistics sampling sent to Brave servers |
-| 2 | `BraveRewardsDisabled` | HKLM | `1` | Removes Rewards ad system, BAT token earning engine, and push notifications |
-| 3 | `BraveWalletDisabled` | HKLM | `1` | Removes integrated crypto wallet module, toolbar button, and background services |
-| 4 | `BraveVPNDisabled` | HKLM | `1` | Removes VPN toolbar button and blocks the Brave VPN background service network |
-| 5 | `BraveAIChatEnabled` | HKLM | `0` | Disables Leo AI Chat engine, conversation history, and all API connections |
-| 6 | `BraveStatsPingEnabled` | HKLM | `0` | Stops periodic status and authentication pings to Brave servers |
-| 7 | `MetricsReportingEnabled` | HKLM | `0` | Disables Chromium core metrics collection and external telemetry reporting |
-| 8 | `SafeBrowsingExtendedReportingEnabled` | HKLM | `0` | Stops extended site data reports during Safe Browsing checks (core SB unaffected) |
-| 9 | `usagestats` *(per GUID)* | HKCU | `0` | Disables Omaha updater telemetry per application GUID identifier |
-| 10 | `BraveP3AEnabled` *(v1.2+)* | HKLM | `0` | Disables Privacy-Preserving Product Analytics (P3A) data transmission |
-| 11 | `BraveWebDiscoveryEnabled` *(v1.2+)* | HKLM | `0` | Disables Web Discovery Project data contribution to Brave Search index |
-| 12 | `BraveTalkDisabled` *(v1.2+)* | HKLM | `1` | Disables Brave Talk video conferencing widget and call options |
-| 13 | `BraveNewsDisabled` *(v1.2+)* | HKLM | `1` | Disables Brave News feed on New Tab Page |
-| 14 | `BravePlaylistEnabled` *(v1.2+)* | HKLM | `0` | Disables Brave Playlist feature for offline media playback |
-| 15 | `BraveSpeedreaderEnabled` *(v1.2+)* | HKLM | `0` | Disables Speedreader mode and article cleaning suggestions |
-| 16 | `BraveWaybackMachineEnabled` *(v1.2+)* | HKLM | `0` | Disables Internet Archive Wayback Machine integration on 404 errors |
-| 17 | `TorDisabled` *(v1.2+)* | HKLM | `1` | Disables Tor network integration and "New Private Window with Tor" |
+### HKCU — User-Level Preferences (all levels)
 
----
+| Registry Key | Hive | Value | Type | Effect |
+|--------------|------|-------|------|--------|
+| `UsageStatsInSample` | HKCU | `0` | DWord | Disables browser-level usage statistics sampling |
+| `ChromeVariations` | HKCU | `1` | DWord | Restricts Chromium to critical field trials only |
+| `usagestats` *(per GUID)* | HKCU | `0` | DWord | Disables Omaha updater telemetry per application GUID |
 
-## Policy Categories
+### Brave Only Level — Brave-Specific Policies (13)
 
-| Category | Policies | Count |
-|----------|----------|-------|
-| **Telemetry & Analytics** | `UsageStatsInSample`, `MetricsReportingEnabled`, `BraveStatsPingEnabled`, `SafeBrowsingExtendedReportingEnabled`, `usagestats`, `BraveP3AEnabled`, `BraveWebDiscoveryEnabled` | 7 |
-| **Monetization / Crypto** | `BraveRewardsDisabled`, `BraveWalletDisabled`, `BraveVPNDisabled` | 3 |
-| **AI / Smart Features** | `BraveAIChatEnabled` | 1 |
-| **Content / UI Features** | `BraveTalkDisabled`, `BraveNewsDisabled`, `BravePlaylistEnabled`, `BraveSpeedreaderEnabled`, `BraveWaybackMachineEnabled` | 5 |
-| **Privacy / Security** | `TorDisabled`, `BraveVPNDisabled` | 2 |
-| **Total** | | **68** |
+| Registry Key | Value | Type | Effect |
+|--------------|-------|------|--------|
+| `BraveRewardsDisabled` | `1` | DWord | Removes Rewards ad system, BAT token earning |
+| `BraveWalletDisabled` | `1` | DWord | Removes integrated crypto wallet, Web3, dDNS |
+| `BraveVPNDisabled` | `1` | DWord | Removes VPN button, blocks VPN background service |
+| `BraveAIChatEnabled` | `0` | DWord | Disables Leo AI Chat engine |
+| `BraveTalkDisabled` | `1` | DWord | Disables Brave Talk video conferencing |
+| `BraveNewsDisabled` | `1` | DWord | Disables Brave News feed on New Tab Page |
+| `BravePlaylistEnabled` | `0` | DWord | Disables Brave Playlist offline media |
+| `BraveSpeedreaderEnabled` | `0` | DWord | Disables Speedreader mode |
+| `BraveWaybackMachineEnabled` | `0` | DWord | Disables Wayback Machine integration |
+| `BraveP3AEnabled` | `0` | DWord | Disables P3A data transmission |
+| `BraveStatsPingEnabled` | `0` | DWord | Stops status/authentication pings to Brave |
+| `BraveWebDiscoveryEnabled` | `0` | DWord | Disables Web Discovery Project contribution |
+| `TorDisabled` | `1` | DWord | Disables Tor integration |
+
+### Essential Level — Brave Only + Data Leak Prevention (17 additional)
+
+| Registry Key | Value | Type | Effect |
+|--------------|-------|------|--------|
+| `MetricsReportingEnabled` | `0` | DWord | Disables Chromium core metrics collection |
+| `SafeBrowsingExtendedReportingEnabled` | `0` | DWord | Stops extended site data to Google |
+| `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Stops URL data collection to Google |
+| `SearchSuggestEnabled` | `0` | DWord | Stops search suggestions data leakage |
+| `NetworkPredictionOptions` | `2` | DWord | Stops DNS prefetching and pre-connection |
+| `TranslateEnabled` | `0` | DWord | Disables built-in translation |
+| `SpellcheckEnabled` | `0` | DWord | Disables spellcheck |
+| `AlternateErrorPagesEnabled` | `0` | DWord | Stops error page network requests |
+| `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Stops time sync to Google |
+| `DomainReliabilityAllowed` | `0` | DWord | Stops diagnostic data reporting |
+| `BackgroundModeEnabled` | `0` | DWord | Prevents Brave running when all windows closed |
+| `SafeBrowsingSurveysEnabled` | `0` | DWord | Disables post-browsing surveys |
+| `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Disables server-side download scanning |
+| `WebRtcEventLogCollectionAllowed` | `0` | DWord | Stops WebRTC event log upload |
+| `WebRtcTextLogCollectionAllowed` | `0` | DWord | Stops WebRTC text log upload |
+| `AudioCaptureAllowed` | `0` | DWord | Blocks microphone by default |
+| `VideoCaptureAllowed` | `0` | DWord | Blocks camera by default |
+
+### Balanced Level — Essential + Security Baseline (19 additional)
+
+| Registry Key | Value | Type | Effect |
+|--------------|-------|------|--------|
+| `WebRtcIPHandling` | `"default_public_interface_only"` | String | Hides local IPs from WebRTC |
+| `WebRtcLocalIpsAllowedUrls` | `@()` | MultiString | Prevents local IP disclosure via ICE |
+| `HttpsOnlyMode` | `"force_enabled"` | String | Forces all navigations to HTTPS |
+| `DnsOverHttpsMode` | `"automatic"` | String | Encrypts DNS queries |
+| `BlockThirdPartyCookies` | `1` | DWord | Blocks cross-site tracking cookies |
+| `PasswordManagerEnabled` | `0` | DWord | Disables built-in password saving |
+| `PasswordManagerPasskeysEnabled` | `0` | DWord | Disables passkey saving |
+| `AutofillAddressEnabled` | `0` | DWord | Disables address autofill |
+| `AutofillCreditCardEnabled` | `0` | DWord | Disables credit card autofill |
+| `ShowFullUrlsInAddressBar` | `1` | DWord | Shows full URLs (anti-phishing) |
+| `DisableSafeBrowsingProceedAnyway` | `1` | DWord | Prevents bypassing malware warnings |
+| `QuicAllowed` | `0` | DWord | Disables QUIC, falls back to TCP/TLS |
+| `ChromeVariations` | `1` | DWord | Critical field trials only |
+| `NetworkServiceSandboxEnabled` | `1` | DWord | Sandboxes network service |
+| `AudioSandboxEnabled` | `1` | DWord | Sandboxes audio service |
+| `DefaultGeolocationSetting` | `2` | DWord | Blocks location by default |
+| `DefaultNotificationsSetting` | `2` | DWord | Blocks notifications by default |
+| `DefaultPopupsSetting` | `2` | DWord | Blocks pop-ups by default |
+| `DefaultMediaStreamSetting` | `2` | DWord | Blocks camera/mic by default |
+
+### Strict Level — Balanced + Maximum Privacy (20 additional)
+
+| Registry Key | Value | Type | Effect |
+|--------------|-------|------|--------|
+| `WebRtcIPHandling` *(override)* | `"disable_non_proxied_udp"` | String | Proxies all WebRTC traffic |
+| `DefaultSensorsSetting` | `2` | DWord | Blocks sensor access by default |
+| `DefaultLocalFontsSetting` | `2` | DWord | Blocks font enumeration |
+| `DefaultClipboardSetting` | `2` | DWord | Blocks clipboard by default |
+| `DefaultFileSystemReadGuardSetting` | `2` | DWord | Blocks file system read |
+| `DefaultFileSystemWriteGuardSetting` | `2` | DWord | Blocks file system write |
+| `DefaultSerialGuardSetting` | `2` | DWord | Blocks Serial API |
+| `DefaultIdleDetectionSetting` | `2` | DWord | Blocks idle detection |
+| `DefaultInsecureContentSetting` | `2` | DWord | Blocks mixed content |
+| `DefaultJavaScriptJitSetting` | `2` | DWord | Disables JIT compilation |
+| `DefaultCookiesSetting` | `2` | DWord | Blocks all cookies by default |
+| `BrowserGuestModeEnabled` | `0` | DWord | Prevents guest profiles |
+| `BrowserAddPersonEnabled` | `0` | DWord | Prevents new profiles |
+| `CloudPrintProxyEnabled` | `0` | DWord | Disables Cloud Print proxy |
+| `ImportAutofillFormData` | `0` | DWord | Disables autofill import |
+| `ImportBookmarks` | `0` | DWord | Disables bookmark import |
+| `ImportHistory` | `0` | DWord | Disables history import |
+| `ImportSavedPasswords` | `0` | DWord | Disables password import |
+| `ImportSearchEngine` | `0` | DWord | Disables search engine import |
+| `ImportHomepage` | `0` | DWord | Disables homepage import |
 
 ---
 
@@ -98,7 +162,7 @@ After running Brave Omega, verify all policies at:
 brave://policy
 ```
 
-All 30 Essential-level policies should show as **Active** (green checkmark).
+All 68 policies should show as **Active** (green checkmark).
 
 ---
 
@@ -145,45 +209,109 @@ Brave Omega v2.1 için tam politika başvurusu.
 |--------|----------|------|------|-----------|
 | **1. Brave Yalniz** | 13 Brave'e özgü | — | 13 | Temel |
 | **2. Temel** ⭐ | 30 (13 + 17) | UsageStatsInSample | 30 | 1. Seviyeyi kapsar |
-| **3. Dengeli** | 46 (30 + 16) | UsageStatsInSample | 46 | 1-2. Seviyeleri kapsar |
-| **4. Katı** | 68 (46 + 22) | UsageStatsInSample | 68 | 1-3. Seviyeleri kapsar |
+| **3. Dengeli** | 49 (30 + 19) | UsageStatsInSample | 49 | 1-2. Seviyeleri kapsar |
+| **4. Katı** | 68 (49 + 20) | UsageStatsInSample | 68 | 1-3. Seviyeleri kapsar |
 
-## Temel Politika Seti (Essential Level)
+## Seviyelere Göre Politika Başvurusu
 
-> Not: 68 politikanın tam listesi için PowerShell betik kaynağına bakın.
+> 68 kurumsal politikanın tamamı aşağıda listelenmiştir — betik kaynağına bakmanıza gerek yok. Politikalar kayıt defteri kovanı ve sıkılaştırma seviyesine göre düzenlenmiştir.
 
-| # | Kayıt Defteri Anahtarı | Kovan | Değer | Etki |
-|---|------------------------|-------|-------|------|
-| 1 | `UsageStatsInSample` | HKCU | `0` | Brave sunucularına gönderilen tarayıcı düzeyi kullanım istatistiği örneklemesini devre dışı bırakır |
-| 2 | `BraveRewardsDisabled` | HKLM | `1` | Rewards reklam sistemini, BAT jeton kazanç motorunu ve bildirim altyapısını kaldırır |
-| 3 | `BraveWalletDisabled` | HKLM | `1` | Tümleşik kripto cüzdan modülünü, araç çubuğu düğmesini ve arka plan hizmetlerini kaldırır |
-| 4 | `BraveVPNDisabled` | HKLM | `1` | VPN araç çubuğu düğmesini kaldırır ve Brave VPN arka plan hizmet ağını engeller |
-| 5 | `BraveAIChatEnabled` | HKLM | `0` | Leo Yapay Zekâ Chat motorunu, konuşma geçmişini ve tüm API bağlantılarını devre dışı bırakır |
-| 6 | `BraveStatsPingEnabled` | HKLM | `0` | Brave sunucularına gönderilen periyodik durum ve kimlik doğrulama pinglerini durdurur |
-| 7 | `MetricsReportingEnabled` | HKLM | `0` | Chromium ana ölçüm toplamayı ve harici veri aktarımı raporlamasını devre dışı bırakır |
-| 8 | `SafeBrowsingExtendedReportingEnabled` | HKLM | `0` | Güvenli Tarama sırasında genişletilmiş site veri raporlarını durdurur (temel SB işlevi etkilenmez) |
-| 9 | `usagestats` *(GUID başına)* | HKCU | `0` | Uygulama GUID tanımlayıcısı başına Omaha güncelleyici veri aktarımını devre dışı bırakır |
-| 10 | `BraveP3AEnabled` *(v1.2+)* | HKLM | `0` | Gizlilik Korumalı Ürün Analitiği (P3A) veri transmisyonunu devre dışı bırakır |
-| 11 | `BraveWebDiscoveryEnabled` *(v1.2+)* | HKLM | `0` | Web Discovery Project'in Brave Search indeksine veri katkısını devre dışı bırakır |
-| 12 | `BraveTalkDisabled` *(v1.2+)* | HKLM | `1` | Brave Talk video konferans widget'ını ve çağrı seçeneklerini kapatır |
-| 13 | `BraveNewsDisabled` *(v1.2+)* | HKLM | `1` | Yeni Sekme Sayfasındaki Brave News haber beslemesini devre dışı bırakır |
-| 14 | `BravePlaylistEnabled` *(v1.2+)* | HKLM | `0` | Çevrimdışı ortam oynatması için Brave Playlist özelliğini kapatır |
-| 15 | `BraveSpeedreaderEnabled` *(v1.2+)* | HKLM | `0` | Speedreader modunu ve makale temizliği önerilerini devre dışı bırakır |
-| 16 | `BraveWaybackMachineEnabled` *(v1.2+)* | HKLM | `0` | 404 hatalarında İnternet Archive Wayback Machine entegrasyonunu kapatır |
-| 17 | `TorDisabled` *(v1.2+)* | HKLM | `1` | Tor ağı entegrasyonunu ve "Tor İle Yeni Gizli Pencere" seçeneğini kapatır |
+### HKCU — Kullanıcı Düzeyi Tercihleri (tüm seviyeler)
 
----
+| Kayıt Defteri Anahtarı | Kovan | Değer | Tür | Etki |
+|------------------------|-------|-------|-----|------|
+| `UsageStatsInSample` | HKCU | `0` | DWord | Tarayıcı düzeyi kullanım istatistikleri örneklemesini devre dışı bırakır |
+| `ChromeVariations` | HKCU | `1` | DWord | Chromium'u yalnızca kritik alan denemeleriyle sınırlar |
+| `usagestats` *(GUID başına)* | HKCU | `0` | DWord | Uygulama GUID tanımlayıcısı başına Omaha güncelleyici veri aktarımını devre dışı bırakır |
 
-## Politika Kategorileri
+### Brave Yalnız Seviyesi — Brave'e Özgü Politikalar (13)
 
-| Kategori | Politikalar | Adet |
-|----------|------------|------|
-| **Veri Aktarımı ve Analitik** | `UsageStatsInSample`, `MetricsReportingEnabled`, `BraveStatsPingEnabled`, `SafeBrowsingExtendedReportingEnabled`, `usagestats`, `BraveP3AEnabled`, `BraveWebDiscoveryEnabled` | 7 |
-| **Para Kazanma / Kripto** | `BraveRewardsDisabled`, `BraveWalletDisabled`, `BraveVPNDisabled` | 3 |
-| **Yapay Zekâ / Akıllı Özellikler** | `BraveAIChatEnabled` | 1 |
-| **İçerik / Arayüz Özellikleri** | `BraveTalkDisabled`, `BraveNewsDisabled`, `BravePlaylistEnabled`, `BraveSpeedreaderEnabled`, `BraveWaybackMachineEnabled` | 5 |
-| **Gizlilik / Güvenlik** | `TorDisabled`, `BraveVPNDisabled` | 2 |
-| **Toplam** | | **68** |
+| Kayıt Defteri Anahtarı | Değer | Tür | Etki |
+|------------------------|-------|-----|------|
+| `BraveRewardsDisabled` | `1` | DWord | Rewards reklam sistemini, BAT jeton kazancını kaldırır |
+| `BraveWalletDisabled` | `1` | DWord | Tümleşik kripto cüzdan, Web3, dDNS'yi kaldırır |
+| `BraveVPNDisabled` | `1` | DWord | VPN düğmesini kaldırır, VPN arka plan hizmetini engeller |
+| `BraveAIChatEnabled` | `0` | DWord | Leo AI Chat motorunu devre dışı bırakır |
+| `BraveTalkDisabled` | `1` | DWord | Brave Talk video konferansını devre dışı bırakır |
+| `BraveNewsDisabled` | `1` | DWord | Yeni Sekme Sayfasında Brave News beslemesini devre dışı bırakır |
+| `BravePlaylistEnabled` | `0` | DWord | Brave Playlist çevrimdışı ortamını devre dışı bırakır |
+| `BraveSpeedreaderEnabled` | `0` | DWord | Speedreader modunu devre dışı bırakır |
+| `BraveWaybackMachineEnabled` | `0` | DWord | Wayback Machine entegrasyonunu devre dışı bırakır |
+| `BraveP3AEnabled` | `0` | DWord | P3A veri iletimini devre dışı bırakır |
+| `BraveStatsPingEnabled` | `0` | DWord | Brave sunucularına durum/kimlik doğrulama pinglerini durdurur |
+| `BraveWebDiscoveryEnabled` | `0` | DWord | Web Discovery Project katkısını devre dışı bırakır |
+| `TorDisabled` | `1` | DWord | Tor entegrasyonunu devre dışı bırakır |
+
+### Temel Seviye — Brave Yalnız + Veri Sızıntısı Önleme (17 ek)
+
+| Kayıt Defteri Anahtarı | Değer | Tür | Etki |
+|------------------------|-------|-----|------|
+| `MetricsReportingEnabled` | `0` | DWord | Chromium temel ölçüm toplamayı devre dışı bırakır |
+| `SafeBrowsingExtendedReportingEnabled` | `0` | DWord | Google'a genişletilmiş site verisi raporlamasını durdurur |
+| `UrlKeyedAnonymizedDataCollectionEnabled` | `0` | DWord | Google'a URL verisi toplamayı durdurur |
+| `SearchSuggestEnabled` | `0` | DWord | Arama önerileri veri sızıntısını durdurur |
+| `NetworkPredictionOptions` | `2` | DWord | DNS ön getirmeyi ve ön bağlantıyı durdurur |
+| `TranslateEnabled` | `0` | DWord | Yerleşik çeviriyi devre dışı bırakır |
+| `SpellcheckEnabled` | `0` | DWord | Yazım denetimini devre dışı bırakır |
+| `AlternateErrorPagesEnabled` | `0` | DWord | Hata sayfası ağ isteklerini durdurur |
+| `BrowserNetworkTimeQueriesEnabled` | `0` | DWord | Google'a saat senkronizasyonunu durdurur |
+| `DomainReliabilityAllowed` | `0` | DWord | Tanılama verisi raporlamasını durdurur |
+| `BackgroundModeEnabled` | `0` | DWord | Tüm pencereler kapandığında Brave'in çalışmasını engeller |
+| `SafeBrowsingSurveysEnabled` | `0` | DWord | Gezinti sonrası anketleri devre dışı bırakır |
+| `SafeBrowsingDeepScanningEnabled` | `0` | DWord | Sunucu tarafı indirme taramasını devre dışı bırakır |
+| `WebRtcEventLogCollectionAllowed` | `0` | DWord | WebRTC olay günlüğü yüklemeyi durdurur |
+| `WebRtcTextLogCollectionAllowed` | `0` | DWord | WebRTC metin günlüğü yüklemeyi durdurur |
+| `AudioCaptureAllowed` | `0` | DWord | Varsayılan olarak mikrofona izin vermez |
+| `VideoCaptureAllowed` | `0` | DWord | Varsayılan olarak kameraya izin vermez |
+
+### Dengeli Seviye — Temel + Güvenlik Taban Çizgisi (19 ek)
+
+| Kayıt Defteri Anahtarı | Değer | Tür | Etki |
+|------------------------|-------|-----|------|
+| `WebRtcIPHandling` | `"default_public_interface_only"` | String | Yerel IP'leri WebRTC'den gizler |
+| `WebRtcLocalIpsAllowedUrls` | `@()` | MultiString | ICE yoluyla yerel IP ifşasını engeller |
+| `HttpsOnlyMode` | `"force_enabled"` | String | Tüm gezintileri HTTPS'ye zorlar |
+| `DnsOverHttpsMode` | `"automatic"` | String | DNS sorgularını şifreler |
+| `BlockThirdPartyCookies` | `1` | DWord | Siteler arası izleme çerezlerini engeller |
+| `PasswordManagerEnabled` | `0` | DWord | Yerleşik parola kaydetmeyi devre dışı bırakır |
+| `PasswordManagerPasskeysEnabled` | `0` | DWord | Passkey kaydetmeyi devre dışı bırakır |
+| `AutofillAddressEnabled` | `0` | DWord | Adres otomatik doldurmayı devre dışı bırakır |
+| `AutofillCreditCardEnabled` | `0` | DWord | Kredi kartı otomatik doldurmayı devre dışı bırakır |
+| `ShowFullUrlsInAddressBar` | `1` | DWord | Tam URL'leri gösterir (oltalamaya karşı) |
+| `DisableSafeBrowsingProceedAnyway` | `1` | DWord | Kötü amaçlı yazılım uyarılarını atlamayı engeller |
+| `QuicAllowed` | `0` | DWord | QUIC'i devre dışı bırakır, TCP/TLS'ye döner |
+| `ChromeVariations` | `1` | DWord | Yalnızca kritik alan denemeleri |
+| `NetworkServiceSandboxEnabled` | `1` | DWord | Ağ hizmetini kum havuzuna alır |
+| `AudioSandboxEnabled` | `1` | DWord | Ses hizmetini kum havuzuna alır |
+| `DefaultGeolocationSetting` | `2` | DWord | Varsayılan olarak konumu engeller |
+| `DefaultNotificationsSetting` | `2` | DWord | Varsayılan olarak bildirimleri engeller |
+| `DefaultPopupsSetting` | `2` | DWord | Varsayılan olarak açılır pencereleri engeller |
+| `DefaultMediaStreamSetting` | `2` | DWord | Varsayılan olarak kamera/mikrofonu engeller |
+
+### Katı Seviye — Dengeli + Azami Gizlilik (20 ek)
+
+| Kayıt Defteri Anahtarı | Değer | Tür | Etki |
+|------------------------|-------|-----|------|
+| `WebRtcIPHandling` *(üzerine yaz)* | `"disable_non_proxied_udp"` | String | Tüm WebRTC trafiğini proxy üzerinden yönlendirir |
+| `DefaultSensorsSetting` | `2` | DWord | Varsayılan olarak sensör erişimini engeller |
+| `DefaultLocalFontsSetting` | `2` | DWord | Yazı tipi numaralandırmayı engeller |
+| `DefaultClipboardSetting` | `2` | DWord | Varsayılan olarak panoyu engeller |
+| `DefaultFileSystemReadGuardSetting` | `2` | DWord | Dosya sistemi okumayı engeller |
+| `DefaultFileSystemWriteGuardSetting` | `2` | DWord | Dosya sistemi yazmayı engeller |
+| `DefaultSerialGuardSetting` | `2` | DWord | Serial API'yi engeller |
+| `DefaultIdleDetectionSetting` | `2` | DWord | Boşta algılamayı engeller |
+| `DefaultInsecureContentSetting` | `2` | DWord | Karma içeriği engeller |
+| `DefaultJavaScriptJitSetting` | `2` | DWord | JIT derlemeyi devre dışı bırakır |
+| `DefaultCookiesSetting` | `2` | DWord | Varsayılan olarak tüm çerezleri engeller |
+| `BrowserGuestModeEnabled` | `0` | DWord | Misafir profillerini engeller |
+| `BrowserAddPersonEnabled` | `0` | DWord | Yeni profilleri engeller |
+| `CloudPrintProxyEnabled` | `0` | DWord | Cloud Print proxy'sini devre dışı bırakır |
+| `ImportAutofillFormData` | `0` | DWord | Otomatik doldurma verisi içe aktarmayı devre dışı bırakır |
+| `ImportBookmarks` | `0` | DWord | Yer imi içe aktarmayı devre dışı bırakır |
+| `ImportHistory` | `0` | DWord | Geçmiş içe aktarmayı devre dışı bırakır |
+| `ImportSavedPasswords` | `0` | DWord | Parola içe aktarmayı devre dışı bırakır |
+| `ImportSearchEngine` | `0` | DWord | Arama motoru içe aktarmayı devre dışı bırakır |
+| `ImportHomepage` | `0` | DWord | Ana sayfa içe aktarmayı devre dışı bırakır |
 
 ---
 
@@ -228,7 +356,7 @@ Brave Omega'yı çalıştırdıktan sonra tüm politikaları şu adreste doğrul
 brave://policy
 ```
 
-30 Temel seviye politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
+68 politikanın tümü **Etkin** (yeşil onay işareti) olarak görünmelidir.
 
 ---
 
