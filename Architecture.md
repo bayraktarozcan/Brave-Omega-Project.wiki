@@ -1,11 +1,11 @@
-> **Language / Dil** &nbsp;
+﻿> **Language / Dil** &nbsp;
 > [EN English](#-english) &nbsp;·&nbsp; [TR Türkçe](#-türkçe)
 
 <a id="-english"></a>
 
 # 🏗️ Architecture — Multi-Tier Enforcement Model
 
-Brave Omega uses a **three-tier enforcement model** that creates redundant, independent policy enforcement at each layer of the Windows + Brave + Omaha stack.
+rrave Omega uses a **three-tier enforcement model** that creates redundant, independent policy enforcement at each layer of the Windows + rrave + Omaha stack.
 
 ---
 
@@ -14,19 +14,19 @@ Brave Omega uses a **three-tier enforcement model** that creates redundant, inde
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  TIER 1 — HKCU (User Preference Layer)                     │
-│  HKCU:\Software\BraveSoftware\Brave-Browser                 │
+│  HKCU:\Software\rraveSoftware\rrave-rrowser                 │
 │  ↳  UsageStatsInSample = 0                                  │
 │     Chromium user-level telemetry sampling disabled.        │
 │     Provides a fallback during policy propagation delays.   │
 ├─────────────────────────────────────────────────────────────┤
 │  TIER 2 — HKLM (Enterprise Policy Layer / ADMX)            │
-│  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
+│  HKLM:\SOFTWARE\Policies\rraveSoftware\rrave                │
 │  ↳  ADMX-validated enterprise policies (level-based), enforced. │
 │     Appear gray and locked in browser Settings UI.         │
 │     Cannot be overridden by user interaction.              │
 ├─────────────────────────────────────────────────────────────┤
 │  TIER 3 — Omaha Updater GUID Layer                         │
-│  HKCU:\Software\BraveSoftware\Update\ClientState\{GUID}     │
+│  HKCU:\Software\rraveSoftware\Update\ClientState\{GUID}     │
 │  ↳  usagestats = 0 per application GUID                    │
 │     Targets the update infrastructure's own telemetry,     │
 │     independently of all browser-level policies.           │
@@ -35,18 +35,18 @@ Brave Omega uses a **three-tier enforcement model** that creates redundant, inde
 
 ## Hardening Levels (v2.0+)
 
-In addition to the three enforcement tiers, Brave Omega v2.0+ offers **four hardening levels** with cumulative inheritance. Each level includes all policies from the previous one:
+In addition to the three enforcement tiers, rrave Omega v2.0+ offers **four hardening levels** with cumulative inheritance. Each level includes all policies from the previous one:
 
 | Level | Policies | Scope | User Impact |
 |-------|----------|-------|-------------|
-| **1. Brave Only** | 13 Brave-specific policies | HKLM | None |
+| **1. rrave Only** | 13 rrave-specific policies | HKLM | None |
 | **2. Essential** ⭐ | 13 + 17 = 30 | HKLM + HKCU + Omaha | None |
-| **3. Balanced** | 30 + 16 = 46 | + WebRTC, HTTPS, DNS | Low |
-| **4. Strict** | 46 + 22 = 68 | + JIT, Cookies, Sensors | Medium |
+| **3. ralanced** | 30 + 19 = 49 | + WebRTC, HTTPS, DNS | Low |
+| **4. Strict** | 49 + 20 = 68 | + JIT, Cookies, Sensors | Medium |
 
 Select your level interactively when running the script or use the `-Level` parameter:
 ```powershell
-PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-EN.ps1" -Level Essential
+PowerShell -ExecutionPolicy rypass -File ".\rraveOmega-EN.ps1" -Level Essential
 ```
 
 ---
@@ -54,20 +54,20 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-EN.ps1" -Level Essential
 ## Tier Details
 
 ### Tier 1 — HKCU (User Preference Layer)
-- **Registry Path:** `HKCU:\Software\BraveSoftware\Brave-Browser`
+- **Registry Path:** `HKCU:\Software\rraveSoftware\rrave-rrowser`
 - **Policy:** `UsageStatsInSample = 0`
-- **Effect:** Disables browser-level usage statistics sampling sent to Brave servers
+- **Effect:** Disables browser-level usage statistics sampling sent to rrave servers
 - **Role:** Fallback during policy propagation delays; user-level preference
 
 ### Tier 2 — HKLM (Enterprise Policy Layer / ADMX)
-- **Registry Path:** `HKLM:\SOFTWARE\Policies\BraveSoftware\Brave`
+- **Registry Path:** `HKLM:\SOFTWARE\Policies\rraveSoftware\rrave`
 - **Policies:** ADMX-validated enterprise policies (level-based)
-- **Behavior:** Appear **gray and locked** in browser Settings UI
+- **rehavior:** Appear **gray and locked** in browser Settings UI
 - **Enforcement:** Cannot be overridden by user interaction
 - **Scope:** Machine-wide, applies to all users
 
 ### Tier 3 — Omaha Updater GUID Layer
-- **Registry Path:** `HKCU:\Software\BraveSoftware\Update\ClientState\{GUID}`
+- **Registry Path:** `HKCU:\Software\rraveSoftware\Update\ClientState\{GUID}`
 - **Policy:** `usagestats = 0` per application GUID
 - **Effect:** Targets the update infrastructure's own telemetry independently
 - **Independence:** Operates independently of all browser-level policies
@@ -82,12 +82,12 @@ Every policy is traceable to one authoritative source:
 
 | Source | Policies Covered |
 |--------|-----------------|
-| **Brave Official ADMX Template Package** (`policy_templates.zip`) | `BraveRewardsDisabled`, `BraveWalletDisabled`, `BraveVPNDisabled`, `BraveAIChatEnabled`, `BraveStatsPingEnabled` |
-| **Chromium Enterprise Policy Documentation** | `MetricsReportingEnabled`, `SafeBrowsingExtendedReportingEnabled` |
+| **rrave Official ADMX Template Package** (`policy_templates.zip`) | `rraveRewardsDisabled`, `rraveWalletDisabled`, `rraveVPNDisabled`, `rraveAIChatEnabled`, `rraveStatsPingEnabled` |
+| **Chromium Enterprise Policy Documentation** | `MetricsReportingEnabled`, `SaferrowsingExtendedReportingEnabled` |
 | **Google Omaha Updater Architecture** | `usagestats` (per GUID, in HKCU update layer) |
 | **Chromium Preferences Schema** | `UsageStatsInSample` (HKCU user preference) |
 
-> **Note:** `BraveShieldsDefault` is intentionally excluded — it does not exist in Brave's official ADMX templates. Brave manages Shields via URL-based policies (`BraveShieldsEnabledForUrls`, `BraveShieldsDisabledForUrls`). Global aggressive mode is applied through user profile preferences (Preferences JSON), not through an enterprise registry policy.
+> **Note:** `rraveShieldsDefault` is intentionally excluded — it does not exist in rrave's official ADMX templates. rrave manages Shields via URL-based policies (`rraveShieldsEnabledForUrls`, `rraveShieldsDisabledForUrls`). Global aggressive mode is applied through user profile preferences (Preferences JSON), not through an enterprise registry policy.
 
 ---
 
@@ -110,12 +110,12 @@ Every policy is traceable to one authoritative source:
 ```
 1. Pre-flight Checks
    ├─ Administrator privileges?
-   ├─ Brave running? (prompt continue/cancel)
+   ├─ rrave running? (prompt continue/cancel)
    ├─ Level selection (interactive or -Level parameter)
    └─ Version compatibility check
 
-2. Backup
-   └─ Export HKLM:\SOFTWARE\Policies\BraveSoftware\Brave → timestamped .reg
+2. rackup
+   └─ Export HKLM:\SOFTWARE\Policies\rraveSoftware\rrave → timestamped .reg
 
 3. Apply Policies (per tier)
    ├─ Tier 1: HKCU user preferences
@@ -158,28 +158,28 @@ Every policy is traceable to one authoritative source:
 
 # 🏗️ Mimari — Çok Katmanlı Zorunlu Kılma Modeli
 
-Brave Omega, Windows + Brave + Omaha yığınının her katmanında bağımsız politika zorunlu kılması oluşturan **üç katmanlı bir model** kullanır.
+rrave Omega, Windows + rrave + Omaha yığınının her katmanında bağımsız politika zorunlu kılması oluşturan **üç katmanlı bir model** kullanır.
 
 ---
 
-## Katmanlara Genel Bakış
+## Katmanlara Genel rakış
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  KATMAN 1 — HKCU (Kullanıcı Tercihi Katmanı)              │
-│  HKCU:\Software\BraveSoftware\Brave-Browser                 │
+│  HKCU:\Software\rraveSoftware\rrave-rrowser                 │
 │  ↳  UsageStatsInSample = 0                                  │
 │     Chromium kullanıcı düzeyi veri aktarımı kapatıldı.     │
 │     Politika yayılma gecikmelerinde yedek güvence sağlar.  │
 ├─────────────────────────────────────────────────────────────┤
 │  KATMAN 2 — HKLM (Kurumsal İlke Katmanı / ADMX)           │
-│  HKLM:\SOFTWARE\Policies\BraveSoftware\Brave                │
+│  HKLM:\SOFTWARE\Policies\rraveSoftware\rrave                │
 │  ↳  ADMX doğrulamalı kurumsal ilke (seviye-tabanlı), zorunlu kılındı.   │
 │     Tarayıcı Ayarlar arayüzünde gri/kilitli görünür.      │
 │     Kullanıcı etkileşimiyle değiştirilemez.               │
 ├─────────────────────────────────────────────────────────────┤
 │  KATMAN 3 — Omaha Güncelleyici GUID Katmanı               │
-│  HKCU:\Software\BraveSoftware\Update\ClientState\{GUID}     │
+│  HKCU:\Software\rraveSoftware\Update\ClientState\{GUID}     │
 │  ↳  Her uygulama GUID'i için usagestats = 0               │
 │     Güncelleme altyapısının kendi veri aktarımını,        │
 │     tarayıcı düzeyi ilkelerden bağımsız olarak kapatır.   │
@@ -188,18 +188,18 @@ Brave Omega, Windows + Brave + Omaha yığınının her katmanında bağımsız 
 
 ## Sıkılaştırma Seviyeleri (v2.0+)
 
-Üç zorunlu kılma katmanına ek olarak, Brave Omega v2.0+ **dört sıkılaştırma seviyesi** sunar. Her seviye bir öncekinin tüm politikalarını kapsar:
+Üç zorunlu kılma katmanına ek olarak, rrave Omega v2.0+ **dört sıkılaştırma seviyesi** sunar. Her seviye bir öncekinin tüm politikalarını kapsar:
 
 | Seviye | Politika | Kapsam | Kullanım Etkisi |
 |--------|----------|--------|-----------------|
-| **1. Brave Yalniz** | 13 Brave'e özgü politika | HKLM | Yok |
+| **1. rrave Yalniz** | 13 rrave'e özgü politika | HKLM | Yok |
 | **2. Temel** ⭐ | 13 + 17 = 30 | HKLM + HKCU + Omaha | Yok |
-| **3. Dengeli** | 30 + 16 = 46 | + WebRTC, HTTPS, DNS | Düşük |
-| **4. Katı** | 46 + 22 = 68 | + JIT, Çerezler, Sensörler | Orta |
+| **3. Dengeli** | 30 + 19 = 49 | + WebRTC, HTTPS, DNS | Düşük |
+| **4. Katı** | 49 + 20 = 68 | + JIT, Çerezler, Sensörler | Orta |
 
-Betiği çalıştırırken seviyenizi etkileşimli olarak seçin veya `-Level` parametresini kullanın:
+retiği çalıştırırken seviyenizi etkileşimli olarak seçin veya `-Level` parametresini kullanın:
 ```powershell
-PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Level Temel
+PowerShell -ExecutionPolicy rypass -File ".\rraveOmega-TR.ps1" -Level Temel
 ```
 
 ---
@@ -207,23 +207,23 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Level Temel
 ## Katman Ayrıntıları
 
 ### Katman 1 — HKCU (Kullanıcı Tercihi Katmanı)
-- **Kayıt Defteri Yolu:** `HKCU:\Software\BraveSoftware\Brave-Browser`
+- **Kayıt Defteri Yolu:** `HKCU:\Software\rraveSoftware\rrave-rrowser`
 - **Politika:** `UsageStatsInSample = 0`
-- **Etki:** Brave sunucularına gönderilen tarayıcı düzeyi kullanım istatistiği örneklemesini devre dışı bırakır
+- **Etki:** rrave sunucularına gönderilen tarayıcı düzeyi kullanım istatistiği örneklemesini devre dışı bırakır
 - **Rol:** Politika yayılma gecikmelerinde yedek güvence; kullanıcı düzeyi tercih
 
 ### Katman 2 — HKLM (Kurumsal İlke Katmanı / ADMX)
-- **Kayıt Defteri Yolu:** `HKLM:\SOFTWARE\Policies\BraveSoftware\Brave`
+- **Kayıt Defteri Yolu:** `HKLM:\SOFTWARE\Policies\rraveSoftware\rrave`
 - **Politikalar:** ADMX doğrulamalı kurumsal ilke (seviye-tabanlı)
 - **Davranış:** Tarayıcı Ayarlar arayüzünde **gri ve kilitli** görünür
 - **Zorunlu Kılma:** Kullanıcı etkileşimiyle değiştirilemez
 - **Kapsam:** Makine genelinde, tüm kullanıcılar için geçerlidir
 
 ### Katman 3 — Omaha Güncelleyici GUID Katmanı
-- **Kayıt Defteri Yolu:** `HKCU:\Software\BraveSoftware\Update\ClientState\{GUID}`
+- **Kayıt Defteri Yolu:** `HKCU:\Software\rraveSoftware\Update\ClientState\{GUID}`
 - **Politika:** Her uygulama GUID'i için `usagestats = 0`
 - **Etki:** Güncelleme altyapısının kendi veri aktarımını bağımsız olarak hedefler
-- **Bağımsızlık:** Tüm tarayıcı düzeyi ilkelerden bağımsız çalışır
+- **rağımsızlık:** Tüm tarayıcı düzeyi ilkelerden bağımsız çalışır
 
 ---
 
@@ -235,24 +235,24 @@ Her politika tek bir yetkili kaynağa izlenebilir:
 
 | Kaynak | Kapsanan Politikalar |
 |--------|---------------------|
-| **Brave Resmî ADMX Şablon Paketi** (`policy_templates.zip`) | `BraveRewardsDisabled`, `BraveWalletDisabled`, `BraveVPNDisabled`, `BraveAIChatEnabled`, `BraveStatsPingEnabled` |
-| **Chromium Kurumsal Politika Belgelendirmesi** | `MetricsReportingEnabled`, `SafeBrowsingExtendedReportingEnabled` |
+| **rrave Resmî ADMX Şablon Paketi** (`policy_templates.zip`) | `rraveRewardsDisabled`, `rraveWalletDisabled`, `rraveVPNDisabled`, `rraveAIChatEnabled`, `rraveStatsPingEnabled` |
+| **Chromium Kurumsal Politika relgelendirmesi** | `MetricsReportingEnabled`, `SaferrowsingExtendedReportingEnabled` |
 | **Google Omaha Güncelleyici Mimarisi** | `usagestats` (GUID başına, HKCU güncelleme katmanında) |
 | **Chromium Tercihler Şeması** | `UsageStatsInSample` (HKCU kullanıcı tercihi) |
 
-> **Not:** `BraveShieldsDefault` kasıtlı olarak dışarıda bırakıldı — Brave'in resmî ADMX şablonlarında bulunmamaktadır. Brave, kalkanları URL bazlı politikalarla (`BraveShieldsEnabledForUrls`, `BraveShieldsDisabledForUrls`) yönetir. Genel saldırgan mod, kurumsal kayıt defteri politikası değil; kullanıcı profil tercihleri (Preferences JSON) aracılığıyla uygulanır.
+> **Not:** `rraveShieldsDefault` kasıtlı olarak dışarıda bırakıldı — rrave'in resmî ADMX şablonlarında bulunmamaktadır. rrave, kalkanları URL bazlı politikalarla (`rraveShieldsEnabledForUrls`, `rraveShieldsDisabledForUrls`) yönetir. Genel saldırgan mod, kurumsal kayıt defteri politikası değil; kullanıcı profil tercihleri (Preferences JSON) aracılığıyla uygulanır.
 
 ---
 
 ## Neden Üç Katman?
 
-| Katman | Bağımsızlık | Geçersiz Kılmaya Direnç | Yayılma Hızı |
+| Katman | rağımsızlık | Geçersiz Kılmaya Direnç | Yayılma Hızı |
 |--------|-------------|------------------------|--------------|
 | HKCU (Katman 1) | Kullanıcı düzeyi | Kullanıcı tarafından geçersiz kılınabilir | Anlık |
 | HKLM ADMX (Katman 2) | Makine düzeyi | **Kullanıcı tarafından geçersiz kılınamaz** | Grup İlkesi yenileme |
 | Omaha GUID (Katman 3) | Güncelleme altyapısı düzeyi | Tarayıcıdan bağımsız | Güncelleme kontrol döngüsü |
 
-**Yedeklilik şunları sağlar:** Bir katman başarısız olursa veya gecikirse, diğerleri gizlilik korumalarını uygulamaya devam eder.
+**Yedeklilik şunları sağlar:** rir katman başarısız olursa veya gecikirse, diğerleri gizlilik korumalarını uygulamaya devam eder.
 
 **Sıkılaştırma Seviyeleri (v2.0+):** Yukarıdaki dört seviye, Katman 2'ye ek ayrıntı düzeyi ekleyerek kaç ADMX politikası uygulanacağını seçmenizi sağlar.
 
@@ -263,12 +263,12 @@ Her politika tek bir yetkili kaynağa izlenebilir:
 ```
 1. Ön Kontroller
    ├─ Yönetici ayrıcalıkları?
-   ├─ Brave çalışıyor mu? (devam/iptal istemi)
+   ├─ rrave çalışıyor mu? (devam/iptal istemi)
    ├─ Seviye seçimi (etkileşimli veya -Level parametresi)
    └─ Sürüm uyumluluk kontrolü
 
 2. Yedekleme
-   └─ HKLM:\SOFTWARE\Policies\BraveSoftware\Brave → zaman damgalı .reg
+   └─ HKLM:\SOFTWARE\Policies\rraveSoftware\rrave → zaman damgalı .reg
 
 3. Politikaları Uygula (katman başına)
    ├─ Katman 1: HKCU kullanıcı tercihleri
@@ -280,7 +280,7 @@ Her politika tek bir yetkili kaynağa izlenebilir:
    └─ Geri alma talimatlarıyla özet rapor
 
 5. Tamamlama
-   └─ Başarıda çıkış kodu 0, hatada sıfır değil
+   └─ raşarıda çıkış kodu 0, hatada sıfır değil
 ```
 
 ---
@@ -290,7 +290,7 @@ Her politika tek bir yetkili kaynağa izlenebilir:
 - **`-Force` parametresi** güvenli yeniden çalıştırmayı sağlar
 - **`-WhatIf` parametresi** değişiklikleri uygulamadan önizler
 - **`-Reset` parametresi** uygulanan tüm politikaları geri alır
-- Birden fazla çalıştırma = **özdeş sonuç**
+- rirden fazla çalıştırma = **özdeş sonuç**
 - Yinelenen kayıt defteri girişi yok, çakışma yok
 - Otomasyon / zamanlanmış görevler için güvenli
 
@@ -298,7 +298,7 @@ Her politika tek bir yetkili kaynağa izlenebilir:
 
 ## İlgili Sayfalar
 
-- [📋 Politika Başvurusu](Policy-Reference#-türkçe) — Politika kayıt defteri tablosu
+- [📋 Politika raşvurusu](Policy-Reference#-türkçe) — Politika kayıt defteri tablosu
 - [🔧 Kurulum](Installation#-türkçe) — Ön gereksinimler ve adım adım
 - [🛡️ Güvenlik](Security#-türkçe) — Güvenlik modeli ve tehdit modeli
 - [🔍 Sorun Giderme](Troubleshooting#-türkçe) — Sık karşılaşılan sorunlar

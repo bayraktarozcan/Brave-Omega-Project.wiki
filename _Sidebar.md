@@ -41,3 +41,4 @@
 
 *🦁 Brave Omega — Community Edition*
 *Built with care. Maintained with purpose.*
+*Özenle inşa edildi. Amaçla sürdürülüyor.*

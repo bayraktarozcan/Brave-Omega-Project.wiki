@@ -1,4 +1,4 @@
-> **Language / Dil** &nbsp;
+﻿> **Language / Dil** &nbsp;
 > [EN English](#-english) &nbsp;·&nbsp; [TR Türkçe](#-türkçe)
 
 <a id="-english"></a>
@@ -60,7 +60,7 @@ When you run the script without parameters, it shows an interactive menu:
 ```
 1. Brave Only (13 policies)
 2. Essential [Recommended] (30 policies)
-3. Balanced (46 policies)
+3. Balanced (49 policies)
 4. Strict (68 policies)
 Your selection (2):
 ```
@@ -115,7 +115,7 @@ Navigate to `brave://policy` in Brave — all policies (30 for Essential level) 
 |-------|--------|
 | **1. Pre-flight** | Detects running Brave, prompts continue/cancel |
 | **2. Backup** | Creates timestamped `.reg` backup of HKLM policy hive |
-| **3. Apply** | Writes policies across 3 tiers based on selected level (13/30/46/68) |
+| **3. Apply** | Writes policies across 3 tiers based on selected level (13/30/49/68) |
 | **4. Summary** | Per-category success/failure counters + rollback info |
 | **5. Cleanup** | Exits cleanly — no residual processes |
 
@@ -209,11 +209,11 @@ Tüm Brave Omega politikalarını HKLM, HKCU ve Omaha GUID'lerinden kaldırır.
 Betik parametresiz çalıştırıldığında etkileşimli bir menü gösterir:
 
 ```
-1. Brave Yalniz (13 politika)
+1. Brave Yalnız (13 politika)
 2. Temel [Önerilen] (30 politika)
-3. Dengeli (46 politika)
-4. Kati (68 politika)
-Seciminiz (2):
+3. Dengeli (49 politika)
+4. Katı (68 politika)
+Seçiminiz (2):
 ```
 
 Otomatik dağıtımlarda menüyü atlamak için:
@@ -266,7 +266,7 @@ Brave'de `brave://policy` adresine git — tüm politikalar (Temel seviyede 30) 
 |-------|-------|
 | **1. Ön Kontrol** | Çalışan Brave'i tespit eder, devam/iptal istemi gösterir |
 | **2. Yedekleme** | HKLM politika kovasının zaman damgalı `.reg` yedeğini oluşturur |
-| **3. Uygulama** | Seçilen seviyeye göre 3 katmanda politikaları yazar (13/30/46/68) |
+| **3. Uygulama** | Seçilen seviyeye göre 3 katmanda politikaları yazar (13/30/49/68) |
 | **4. Özet** | Kategori bazında başarı/hata sayaçları + geri alma bilgisi |
 | **5. Temizlik** | Artık süreç bırakmadan temiz çıkış |
 

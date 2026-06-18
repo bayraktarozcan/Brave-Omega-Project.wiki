@@ -50,7 +50,7 @@ Quick-reference guide for common Brave Omega issues.
 2. Wait 2 seconds
 3. Reopen Brave
 4. Navigate to `brave://policy`
-4. Refresh page (F5)
+5. Refresh page (F5)
 
 > **Why:** Brave reads policies at startup. Changes apply on next launch.
 
@@ -68,7 +68,7 @@ Quick-reference guide for common Brave Omega issues.
 
 ---
 
-### 3. Brave Overwrites HKCU Preferences
+### 4. Brave Overwrites HKCU Preferences
 
 **Cause:** Brave was running during script execution.
 
@@ -83,7 +83,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Force
 
 ---
 
-### 4. Policy Shows "Unknown" in `brave://policy`
+### 5. Policy Shows "Unknown" in `brave://policy`
 
 **Cause:** Brave version mismatch — policy key renamed/deprecated in newer Brave.
 
@@ -97,7 +97,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Force
 
 ---
 
-### 5. `reg export` Fails During Backup Step
+### 6. `reg export` Fails During Backup Step
 
 **Cause:** Restricted ACL on `HKLM:\SOFTWARE\Policies\BraveSoftware\Brave`
 
@@ -105,16 +105,16 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Force
 1. Open `regedit` as Administrator
 2. Navigate to `HKLM:\SOFTWARE\Policies\BraveSoftware\Brave`
 3. Right-click → **Permissions**
-3. Ensure **Administrators** group has **Full Control**
-4. Check **Replace all child object permission entries**
-4. Apply → OK
-5. Re-run script
+4. Ensure **Administrators** group has **Full Control**
+5. Check **Replace all child object permission entries**
+6. Apply → OK
+7. Re-run script
 
 > **Alternative:** Run script from elevated CMD instead of PowerShell.
 
 ---
 
-### 6. Script Hangs / No Output
+### 7. Script Hangs / No Output
 
 **Cause:** Brave process detection waiting for user input (hidden prompt).
 
@@ -130,7 +130,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Force
 
 ---
 
-### 7. Execution Policy Errors
+### 8. Execution Policy Errors
 
 **Error:** `Running scripts is disabled on this system`
 
@@ -143,7 +143,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1"
 
 ---
 
-### 8. Policy Shows "Error" or Red in `brave://policy`
+### 9. Policy Shows "Error" or Red in `brave://policy`
 
 **Cause:** Registry value type mismatch (DWORD vs String) or invalid value.
 
@@ -276,7 +276,7 @@ Sık karşılaşılan Brave Omega sorunları için hızlı başvuru kılavuzu.
 
 ---
 
-### 3. Brave HKCU Tercihlerini Üzerine Yazıyor
+### 4. Brave HKCU Tercihlerini Üzerine Yazıyor
 
 **Neden:** Betik çalıştırma sırasında Brave çalışıyordu.
 
@@ -291,7 +291,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Force
 
 ---
 
-### 4. `brave://policy`'de "Bilinmiyor" Politikası
+### 5. `brave://policy`'de "Bilinmiyor" Politikası
 
 **Neden:** Brave sürüm uyuşmazlığı — politika anahtarı yeniden adlandırılmış/kullanımdan kaldırılmış.
 
@@ -305,7 +305,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Force
 
 ---
 
-### 5. Yedekleme Adımında `reg export` Başarısız
+### 6. Yedekleme Adımında `reg export` Başarısız
 
 **Neden:** `HKLM:\SOFTWARE\Policies\BraveSoftware\Brave` üzerinde kısıtlı ACL
 
@@ -322,7 +322,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Force
 
 ---
 
-### 6. Betik Takılıyor / Çıktı Yok
+### 7. Betik Takılıyor / Çıktı Yok
 
 **Neden:** Brave süreç tespiti kullanıcı girişi bekliyor (gizli istem).
 
@@ -338,7 +338,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1" -Force
 
 ---
 
-### 7. Çalıştırma İlkesi Hataları
+### 8. Çalıştırma İlkesi Hataları
 
 **Hata:** `Bu sistemde betik çalıştırma devre dışı bırakılmıştır`
 
@@ -351,7 +351,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1"
 
 ---
 
-### 8. `brave://policy`'de "Hata" veya Kırmızı Politika
+### 9. `brave://policy`'de "Hata" veya Kırmızı Politika
 
 **Neden:** Kayıt defteri değer türü uyuşmazlığı (DWORD vs String) veya geçersiz değer.
 

@@ -1,4 +1,4 @@
-> **Language / Dil** &nbsp;
+﻿> **Language / Dil** &nbsp;
 > [EN English](#-english) &nbsp;·&nbsp; [TR Türkçe](#-türkçe)
 
 <a id="-english"></a>
@@ -11,7 +11,7 @@ Brave Omega's development roadmap — community-driven, lifecycle-first.
 
 ## Current Version
 
-**v2.1** — *Version Detection, -WhatIf, -Reset & CI/CD* (2026-06-16)
+**v2.1.1** — *Dual-Version Detection Fix (Brave + Chromium parsing)* (2026-06-17)
 
 ---
 
@@ -30,6 +30,7 @@ Brave Omega's development roadmap — community-driven, lifecycle-first.
 
 | Version | Date | Key Achievement |
 |---------|------|-----------------|
+| **v2.1.1** | 2026-06-17 | Dual-version detection fix (Brave + Chromium parsing) |
 | **v2.1** | 2026-06-16 | Version detection, -WhatIf, -Reset, CI/CD ADMX validation pipeline |
 | **v2.0** | 2026-06-16 | 4-tier hardening system, 68 policies across 4 levels |
 | **v1.2.2** | 2026-06-13 | Safe execution policy fix; one-line workflow; terminal animation fix |
@@ -122,7 +123,7 @@ Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü ö
 
 ## Güncel Sürüm
 
-**v2.1** — *Sürüm Algılama, -WhatIf, -Reset ve CI/CD* (2026-06-16)
+**v2.1.1** — *Çift Sürüm Algılama Düzeltmesi (Brave + Chromium ayrıştırma)* (2026-06-17)
 
 ---
 
@@ -141,6 +142,7 @@ Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü ö
 
 | Sürüm | Tarih | Ana Başarı |
 |-------|------|------------|
+| **v2.1.1** | 2026-06-17 | Çift sürüm algılama düzeltmesi (Brave + Chromium ayrıştırma) |
 | **v2.1** | 2026-06-16 | Sürüm algılama, -WhatIf, -Reset, CI/CD ADMX doğrulama hattı |
 | **v2.0** | 2026-06-16 | 4 seviyeli sıkılaştırma sistemi, 4 seviyede 68 politika |
 | **v1.2.2** | 2026-06-13 | Güvenli çalıştırma ilkesi düzeltmesi; tek satırlık iş akışı; terminal animasyonu düzeltmesi |
