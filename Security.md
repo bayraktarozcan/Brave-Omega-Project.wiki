@@ -42,7 +42,7 @@ Brave Omega is designed with a **security-first** approach. Every design decisio
 ├─ Administrator privilege verification
 ├─ Brave process detection (with continue/cancel prompt)
 ├─ Brave version validation against Compatibility Matrix
-├─ Brave version detection (compares against validated version 1.91.172)
+├─ Brave version detection (compares against validated version 1.92.134)
 └─ Registry path ACL validation
 ```
 
@@ -188,6 +188,22 @@ If unexpected behavior occurs:
 
 ---
 
+## Test Security Notes (Phase 3)
+
+The Pester test suite at `Tests/` follows the same security model:
+
+| Principle | Implementation |
+|-----------|----------------|
+| **No live registry writes** | Tests use mock paths or `-WhatIf` mode — no HKLM/HKCU modification |
+| **No network calls** | Tests are fully offline — no internet dependency |
+| **Isolation** | Each test file is self-contained; no cross-file state |
+| **Inspectable** | 100% readable Pester code — no hidden test logic |
+| **Admin not required** | Unit tests run without elevation; integration tests skip if not admin |
+
+> 🧪 Run `Invoke-Pester -Path .\Tests\` to validate the suite before any PR.
+
+---
+
 ---
 
 <a id="-türkçe"></a>
@@ -231,7 +247,7 @@ Brave Omega **güvenlik öncelikli** bir yaklaşımla tasarlanmıştır. Her tas
 ├─ Yönetici ayrıcalığı doğrulaması
 ├─ Brave süreç tespiti (devam/iptal istemiyle)
 ├─ Brave sürümünün Uyumluluk Matrisine karşı doğrulaması
-├─ Brave sürüm algılama (doğrulanmış sürüm 1.91.172 ile karşılaştırma)
+├─ Brave sürüm algılama (doğrulanmış sürüm 1.92.134 ile karşılaştırma)
 └─ Kayıt defteri yolu ACL doğrulaması
 ```
 

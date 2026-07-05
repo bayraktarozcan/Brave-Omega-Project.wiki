@@ -1,4 +1,4 @@
-> **Language / Dil** &nbsp;
+﻿> **Language / Dil** &nbsp;
 > [EN English](#-english) &nbsp;·&nbsp; [TR Türkçe](#-türkçe)
 
 <a id="-english"></a>
@@ -22,6 +22,8 @@ Quick-reference guide for common Brave Omega issues.
 | Script hangs / no output | Brave process detection | Close Brave manually, re-run with `-Force` |
 | `-Reset` doesn't remove all policies | Brave was running | Close Brave completely, re-run `-Reset` |
 | `-WhatIf` shows unexpected changes | Wrong level selected | Re-run with correct `-Level` parameter |
+| Test fails: "Command not found" | Tests run from wrong directory | `cd` to project root → `Invoke-Pester -Path .\Tests\` |
+| Pester test skipped in CI | Missing Pester module | `Install-Module Pester -Force -SkipPublisherCheck` |
 
 ---
 
@@ -144,6 +146,50 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1"
 ---
 
 ### 9. Policy Shows "Error" or Red in `brave://policy`
+
+**Cause:** Registry value type mismatch (DWORD vs String) or invalid value.
+
+**Resolution:**
+1. Verify registry value types in `regedit`:
+   - DWORD policies: `0` or `1` (not `"0"` or `"1"`)
+2. Re-run script — it enforces correct types
+3. If persistent: Manual cleanup + re-run
+
+```powershell
+# Cleanup
+Remove-Item "HKLM:\SOFTWARE\Policies\BraveSoftware\Brave" -Recurse -Force
+Remove-Item "HKCU:\Software\BraveSoftware\Brave-Browser" -Recurse -Force
+# Re-run
+PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-TR.ps1"
+```
+
+---
+
+### 10. Pester Test Fails or Is Skipped
+
+**Cause:** Test environment issue — wrong directory, missing module, or admin requirement.
+
+**Resolution:**
+1. Ensure you are in the project root (where `Tests/` folder exists):
+   ```powershell
+   cd "C:\path\to\Brave-Omega-Project"
+   ```
+2. Verify Pester is installed:
+   ```powershell
+   Install-Module Pester -Force -SkipPublisherCheck
+   ```
+3. Run a single test file to isolate failures:
+   ```powershell
+   Invoke-Pester -Path .\Tests\01-BraveOnly.Tests.ps1
+   ```
+4. Check CI status badges on the repo README.
+
+**Common failures:**
+| Symptom | Cause |
+|---------|-------|
+| All tests skipped | Not running from project root |
+| Registry test fails | Running without `-WhatIf` mock |
+| CI test not triggered | Branch not pushed / PR not open |
 
 **Cause:** Registry value type mismatch (DWORD vs String) or invalid value.
 

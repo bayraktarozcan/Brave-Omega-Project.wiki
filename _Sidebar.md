@@ -1,4 +1,4 @@
-# 🦁 Brave Omega Wiki
+﻿# 🦁 Brave Omega Wiki
 
 ## 🇬🇧 English
 - [Home](Home#-english)
@@ -13,6 +13,7 @@
 - [Contributing](Contributing#-english)
 - [Changelog](Changelog#-english)
 - [Version Compatibility Matrix](Version-Compatibility-Matrix#-english)
+- [🧪 Tests](https://github.com/bayraktarozcan/Brave-Omega-Project/tree/main/Tests) — Pester test suite
 
 ## 🇹🇷 Türkçe
 - [Ana Sayfa](Home#-türkçe)
@@ -27,6 +28,7 @@
 - [Katkıda Bulunma](Contributing#-türkçe)
 - [Değişiklik Günlüğü](Changelog#-türkçe)
 - [Sürüm Uyumluluk Matrisi](Version-Compatibility-Matrix#-türkçe)
+- [🧪 Testler](https://github.com/bayraktarozcan/Brave-Omega-Project/tree/main/Tests) — Pester test takımı
 
 ---
 

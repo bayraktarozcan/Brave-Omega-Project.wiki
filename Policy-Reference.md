@@ -5,7 +5,7 @@
 
 # 📋 Policy Reference — Complete Registry Table
 
-Complete policy reference for rrave Omega v2.1.1.
+Complete policy reference for Brave Omega v2.1.6.0.
 
 ---
 
@@ -197,9 +197,9 @@ All 68 policies should show as **Active** (green checkmark).
 
 <a id="-türkçe"></a>
 
-# 📋 Politika raşvurusu — Tam Kayıt Defteri Tablosu
+# 📋 Politika Başvurusu — Tam Kayıt Defteri Tablosu
 
-rrave Omega v2.1.1 için tam politika başvurusu.
+Brave Omega v2.1.6.0 için tam politika başvurusu.
 
 ---
 

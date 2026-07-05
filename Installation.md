@@ -5,7 +5,7 @@
 
 # ğŸ”§ Installation â€” Complete Setup Guide
 
-Complete installation guide for Brave Omega v2.1.1.
+Complete installation guide for Brave Omega v2.1.6.0 (Phase 3: Quality & Testing).
 
 ---
 
@@ -92,7 +92,7 @@ Navigate to `brave://policy` â€” all Essential level policies (30) should s
 | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` | Session only | Current process | âœ… Better |
 | **`PowerShell -ExecutionPolicy Bypass -File ...`** *(used)* | **Single command** | **Child process only** | âœ… **Best â€” no persistence** |
 
-> **Brave Omega v2.1.1 uses the safest method:** `-ExecutionPolicy Bypass` as a launch flag â€” applies only to the child process, no registry changes, no attack surface.
+> **Brave Omega v2.1.6.0 uses the safest method:** `-ExecutionPolicy Bypass` as a launch flag â€” applies only to the child process, no registry changes, no attack surface.
 
 ---
 
@@ -182,6 +182,10 @@ BRAVE OMEGA PROJECT/
 â””â”€â”€ Brave Omega/
         BraveOmega-EN.ps1             Main script â€” English interface
         BraveOmega-TR.ps1             Main script â€” Turkish interface
+â””â”€â”€ Tests/                         Pester test suite (16 files)
+            BraveOmega.EN.Tests.ps1        Unit + integration tests (EN)
+            BraveOmega.TR.Tests.ps1        Unit + integration tests (TR)
+            â””â”€â”€ *.Tests.ps1                  Phased policy tests (13 files)
 ```
 
 ---
@@ -202,7 +206,7 @@ BRAVE OMEGA PROJECT/
 
 # ğŸ”§ Kurulum â€” Tam Kurulum KÄ±lavuzu
 
-Brave Omega v2.1.1 iÃ§in tam kurulum kÄ±lavuzu.
+Brave Omega v2.1.6.0 iÃ§in tam kurulum kÄ±lavuzu (AÅŸama 3: Kalite & Test).
 
 ---
 
@@ -289,7 +293,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega-EN.ps1"
 | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` | YalnÄ±zca oturum | GeÃ§erli iÅŸlem | âœ… Daha iyi |
 | **`PowerShell -ExecutionPolicy Bypass -File ...`** *(kullanÄ±lan)* | **Tek komut** | **YalnÄ±zca alt iÅŸlem** | âœ… **En iyi â€” kalÄ±cÄ±lÄ±k yok** |
 
-> **Brave Omega v2.1.1 en gÃ¼venli yÃ¶ntemi kullanÄ±r:** `-ExecutionPolicy Bypass` baÅŸlatma bayraÄŸÄ± olarak â€” yalnÄ±zca alt iÅŸlem iÃ§in geÃ§erlidir, kayÄ±t defteri deÄŸiÅŸikliÄŸi yok, saldÄ±rÄ± yÃ¼zeyi yok.
+> **Brave Omega v2.1.6.0 en gÃ¼venli yÃ¶ntemi kullanÄ±r:** `-ExecutionPolicy Bypass` baÅŸlatma bayraÄŸÄ± olarak â€” yalnÄ±zca alt iÅŸlem iÃ§in geÃ§erlidir, kayÄ±t defteri deÄŸiÅŸikliÄŸi yok, saldÄ±rÄ± yÃ¼zeyi yok.
 
 ---
 

@@ -23,6 +23,78 @@ Complete version history for Brave Omega.
 
 ## Release History
 
+### v2.1.6.0 — 2026-07-05
+**Phase 3: Quality & Testing — Pester Test Suite, CI Improvements**
+
+**Added:**
+- Complete Pester test infrastructure under `Tests/` — 16 test files (~50–60 It blocks)
+- Unit tests: Write-PolicyValue, Level-Selection, Version-Check
+- Integration tests: Registry-Write, -WhatIf mode, admin detection, policy integrity validation
+- PSScriptAnalyzer (`Invoke-PSScriptAnalyzer`) integration in CI quality workflow
+- Platform matrix CI: Windows Server 2025, Windows 11 25H2, Windows 10 22H2
+- Version checks and policy integrity validation in CI pipeline
+- QA report: `docs/reports/phase-3-kalite-test/`
+- Quality badges for test pass rate, code coverage, CI status
+
+**Changed:**
+- Both scripts updated to v2.1.6.0 with `$ScriptVersion = "v2.1.6.0"` / `$BetikSurum = "v2.1.6.0"`
+- Wiki version reference bump across all pages
+- CI workflows enhanced with test stage and analysis stage
+
+**Tracking:**
+- Phase 3 tracked via GitHub Issue #30
+- All 16 test files validated against EN and TR scripts
+
+---
+
+### v2.1.5 — 2026-07-03
+**Brave 1.92.134 / Chromium 150.0.7871.63 Major Chromium Upgrade**
+
+**Changed:**
+- Both scripts updated to v2.1.5 with `$ScriptVersion = "v2.1.5"` / `$BetikSurum = "v2.1.5"`
+- Brave validated version updated from 1.91.180 to 1.92.134
+- Chromium validated version updated from 149.0.7827.201 to 150.0.7871.63 (major upgrade 149→150)
+- Comprehensive documentation version bump across all Wiki pages
+- index.html: fixed UTF-8 encoding corruption, cleaned duplicate comment headers in CHANGELOG.md
+- CI/CD: fixed ADMX validation pipeline for pwsh/.NET Core compatibility
+
+---
+
+### v2.1.4 — 2026-06-27
+**Brave 1.91.180 / Chromium 149.0.7827.201 Validation**
+
+**Changed:**
+- Both scripts updated to v2.1.4 with `$ScriptVersion = "v2.1.4"` / `$BetikSurum = "v2.1.4"`
+- Brave validated version updated from 1.91.178 to 1.91.180
+- Chromium validated version updated from 149.0.7827.196 to 149.0.7827.201
+- Comprehensive documentation version bump across all Wiki pages
+- .github templates enhanced: PR template, config.yml fix, issue form dropdowns
+- Branch protection rule corrected (status check name)
+
+---
+
+### v2.1.3 — 2026-06-26
+**Brave 1.91.178 / Chromium 149.0.7827.196 Validation**
+
+**Changed:**
+- Both scripts updated to v2.1.3 with `$ScriptVersion = "v2.1.3"` / `$BetikSurum = "v2.1.3"`
+- Brave validated version updated from 1.91.172 to 1.91.178
+- Chromium validated version updated from 149.0.7827.115 to 149.0.7827.196
+- Comprehensive documentation version bump across all Wiki pages
+
+---
+
+### v2.1.2 — 2026-06-18
+**Brave 1.91.175 / Chromium 149.0.7827.155 Validation**
+
+**Changed:**
+- Both scripts updated to v2.1.2 with `$ScriptVersion = "v2.1.2"` / `$BetikSurum = "v2.1.2"`
+- Brave validated version updated from 1.91.172 to 1.91.175
+- Chromium validated version updated from 149.0.7827.115 to 149.0.7827.155
+- Documentation version bump
+
+---
+
 ### v2.1 � 2026-06-16
 **Version Detection, -WhatIf, -Reset & CI/CD**
 
@@ -246,6 +318,43 @@ Brave Omega i�in tam s�r�m ge�mi�i.
 
 ## S�r�m Ge�mi�i
 
+### v2.1.6.0 — 2026-07-05
+**Aşama 3: Kalite & Test — Pester Test Takımı, CI İyileştirmeleri**
+
+**Eklenenler:**
+- `Tests/` altında tam Pester test altyapısı — 16 test dosyası (~50–60 It bloğu)
+- Birim testleri: Write-PolicyValue, Level-Selection, Version-Check
+- Entegrasyon testleri: Registry-Write, -WhatIf modu, yönetici algılama, politika bütünlüğü doğrulaması
+- CI kalite iş akışında PSScriptAnalyzer (`Invoke-PSScriptAnalyzer`) entegrasyonu
+- Platform matrisi CI: Windows Server 2025, Windows 11 25H2, Windows 10 22H2
+- CI hattında sürüm kontrolleri ve politika bütünlüğü doğrulaması
+- QA raporu: `docs/reports/phase-3-kalite-test/`
+- Test geçme oranı, kod kapsamı, CI durumu için kalite rozetleri
+
+**Değişenler:**
+- Her iki betik v2.1.6.0'a güncellendi, `$ScriptVersion = "v2.1.6.0"` / `$BetikSurum = "v2.1.6.0"`
+- Tüm Wiki sayfalarında sürüm referans güncellemesi
+- CI iş akışları test aşaması ve analiz aşaması ile genişletildi
+
+**Takip:**
+- Aşama 3, GitHub Issue #30 ile takip ediliyor
+- 16 test dosyası EN ve TR betiklerine karşı doğrulandı
+
+---
+
+### v2.1.5 — 2026-07-03
+**Brave 1.92.134 / Chromium 150.0.7871.63 Büyük Chromium Yükseltmesi**
+
+**Değişenler:**
+- Her iki betik v2.1.5'e güncellendi, `$ScriptVersion = "v2.1.5"` / `$BetikSurum = "v2.1.5"`
+- Doğrulanmış Brave sürümü 1.91.180 → 1.92.134 olarak güncellendi
+- Doğrulanmış Chromium sürümü 149.0.7827.201 → 150.0.7871.63 olarak güncellendi (büyük yükseltme 149→150)
+- Tüm Wiki sayfalarında kapsamlı belge sürüm güncellemesi
+- index.html: UTF-8 kodlama bozulması düzeltildi, CHANGELOG.md'de yinelenen yorum başlıkları temizlendi
+- CI/CD: ADMX doğrulama hattı pwsh/.NET Core uyumluluğu için düzeltildi
+
+---
+
 ### v2.1 � 2026-06-16
 **S�r�m Alg�lama, -WhatIf, -Reset ve CI/CD**
 
@@ -261,6 +370,41 @@ Brave Omega i�in tam s�r�m ge�mi�i.
 - Her iki betik v2.1'e g�ncellendi, $ScriptVersion = "v2.1"
 - README.md: g�ncellenmi� yol haritas�, -WhatIf/-Reset ile h�zl� ba�lang��
 - index.html: g�ncellenmi� de�i�iklik g�nl���, rozetler, uyumluluk matrisi
+
+---
+
+### v2.1.4 - 2026-06-27
+**Brave 1.91.180 / Chromium 149.0.7827.201 DoÄrulamasÄ±**
+
+**DeÄiÅenler:**
+- Her iki betik v2.1.4'e gÃ¼ncellendi, `$ScriptVersion = "v2.1.4"` / `$BetikSurum = "v2.1.4"`
+- DoÄrulanmÄ±Å Brave sÃ¼rÃ¼mÃ¼ 1.91.178 â 1.91.180 olarak gÃ¼ncellendi
+- DoÄrulanmÄ±Å Chromium sÃ¼rÃ¼mÃ¼ 149.0.7827.196 â 149.0.7827.201 olarak gÃ¼ncellendi
+- TÃ¼m Wiki sayfalarÄ±nda kapsamlÄ± belge sÃ¼rÃ¼m gÃ¼ncellemesi
+- .github ÅablonlarÄ± iyileÅtirildi: PR Åablonu, config.yml dÃ¼zeltmesi, sorun formu aÃ§Ä±lÄ±r menÃ¼leri
+- Dal koruma kuralÄ± dÃ¼zeltildi (durum denetimi adÄ±)
+
+---
+
+### v2.1.3 - 2026-06-26
+**Brave 1.91.178 / Chromium 149.0.7827.196 DoÄrulamasÄ±**
+
+**DeÄiÅenler:**
+- Her iki betik v2.1.3'e gÃ¼ncellendi, `$ScriptVersion = "v2.1.3"` / `$BetikSurum = "v2.1.3"`
+- DoÄrulanmÄ±Å Brave sÃ¼rÃ¼mÃ¼ 1.91.172 â 1.91.178 olarak gÃ¼ncellendi
+- DoÄrulanmÄ±Å Chromium sÃ¼rÃ¼mÃ¼ 149.0.7827.115 â 149.0.7827.196 olarak gÃ¼ncellendi
+- TÃ¼m Wiki sayfalarÄ±nda kapsamlÄ± belge sÃ¼rÃ¼m gÃ¼ncellemesi
+
+---
+
+### v2.1.2 - 2026-06-18
+**Brave 1.91.175 / Chromium 149.0.7827.155 DoÄrulamasÄ±**
+
+**DeÄiÅenler:**
+- Her iki betik v2.1.2'e gÃ¼ncellendi, `$ScriptVersion = "v2.1.2"` / `$BetikSurum = "v2.1.2"`
+- DoÄrulanmÄ±Å Brave sÃ¼rÃ¼mÃ¼ 1.91.172 â 1.91.175 olarak gÃ¼ncellendi
+- DoÄrulanmÄ±Å Chromium sÃ¼rÃ¼mÃ¼ 149.0.7827.115 â 149.0.7827.155 olarak gÃ¼ncellendi
+- Belge sÃ¼rÃ¼m gÃ¼ncellemesi
 
 ---
 

@@ -88,6 +88,27 @@ When Brave releases a new stable version:
 - `brave://policy` page export (HTML or screenshot)
 - Steps to reproduce
 
+### Testing (Phase 3)
+**Pester tests** live in `Tests/` (16 files, ~50–60 It blocks).
+
+When adding or modifying policies:
+1. Locate the corresponding test file in `Tests/` (e.g., `Tests/01-BraveOnly.Tests.ps1`)
+2. Add a new `It` block for each added or changed policy
+3. Run the relevant test file:
+   ```powershell
+   Invoke-Pester -Path .\Tests\01-BraveOnly.Tests.ps1
+   ```
+4. Run the full suite before submitting:
+   ```powershell
+   Invoke-Pester -Path .\Tests\
+   ```
+5. Ensure CI passes (GitHub Actions: PSScriptAnalyzer + policy integrity checks)
+
+Test expectations:
+- All `It` blocks must pass (green ✓)
+- Tests must run without administrative privileges where possible
+- Registry tests should use registry mock paths (not HKLM/HKCU) or `-WhatIf`
+
 ### Translations
 **Requirements:**
 - Follow EN/TR template structure exactly

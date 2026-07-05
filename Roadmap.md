@@ -3,51 +3,115 @@
 
 <a id="-english"></a>
 
-# 🗺️ Roadmap — Planned Features & Milestones
+# 🗺️ Roadmap — Phased Execution Plan
 
-Brave Omega's development roadmap — community-driven, lifecycle-first.
+Brave Omega's development roadmap — community-driven, lifecycle-first, organized into 6 execution phases.
 
 ---
 
 ## Current Version
 
-**v2.1.1** — *Dual-Version Detection Fix (Brave + Chromium parsing)* (2026-06-17)
+**v1.0.0.0** — *Prompt Framework Baseline* (2026-07-04)
+
+Phase 0 (Hazırlık / Preparation) baseline established:
+- 13 sequentially numbered prompt files (`01-surum-guncelleme.md` through `13-moduler-mimari.md`)
+- 4-part versioning scheme (version.major.minor.revision)
+- All prompts start at `v1.0.0.0`
+- GitHub Project #4: "Brave Omega Project" (11 items: 5 closed, 6 open)
+- Quality pipeline active: markdownlint (all 13 prompts clean), yamllint, PowerShell syntax check
 
 ---
 
-## 🎯 v2.2 — Future
+## 6-Phase Execution Plan
 
-| Feature | Description | Priority |
-|---------|-------------|----------|
-| **Group Policy Object (GPO) Export** | Export policies as `.pol` for domain deployment | 🟢 Low |
-| **Intune/MDM Integration** | Export for Microsoft Intune / MDM platforms | 🟢 Low |
-| **Scheduled Policy Refresh** | Background service for policy drift detection | 🟢 Low |
-| **Telemetry Dashboard (Local)** | Local-only policy compliance dashboard | 🟢 Low |
+### Phase 0 — Hazırlık / Preparation
+| Prompt | Description | Status |
+|--------|-------------|--------|
+| `01-surum-guncelleme.md` | Brave version reference update across all files | 🔲 Pending |
 
----
-
-## Completed Milestones
-
-| Version | Date | Key Achievement |
-|---------|------|-----------------|
-| **v2.1.1** | 2026-06-17 | Dual-version detection fix (Brave + Chromium parsing) |
-| **v2.1** | 2026-06-16 | Version detection, -WhatIf, -Reset, CI/CD ADMX validation pipeline |
-| **v2.0** | 2026-06-16 | 4-tier hardening system, 68 policies across 4 levels |
-| **v1.2.2** | 2026-06-13 | Safe execution policy fix; one-line workflow; terminal animation fix |
-| **v1.2.1** | 2026-06-13 | Translation parity fix (22 keys); sources heading; license wiring |
-| **v1.2** | 2026-06-12 | 10 new policies (+143% coverage); bilingual landing page; ADMX validation |
-| **v1.1** | 2026-06-05 | Error handling, backups, process guards, BraveShieldsDefault removal |
-| **v1.0** | 2026-06-04 | Initial release — 3-tier architecture, 7 policies, bilingual UI |
+Updates Brave (1.92.134), Chromium (150), Windows (11 25H2) references across:
+- `Brave Omega/BraveOmega-EN.ps1` — `$ScriptVersion`, `$ValidatedBrave`, `$ValidatedChromium`
+- `Brave Omega/BraveOmega-TR.ps1` — same constants
+- `README.md`, `index.html`, `CHANGELOG.md`, `Wiki/` files
+- `.github/workflows/admx-validate.yml` — Chromium version pin
 
 ---
 
-## Versioning Strategy
+### Phase 1 — Denetim / Audit (Parallel 4 Prompts)
+| Prompt | Description | Status |
+|--------|-------------|--------|
+| `02-politika-bosluk-analizi.md` | Policy gap analysis — identify 13 missing Brave policies | 🔲 Pending |
+| `03-politika-deger-dogrulama.md` | Policy value validation — verify defaults, ranges, ADMX enums | 🔲 Pending |
+| `04-deprecated-temizlik.md` | Remove 4 Chromium deprecated policies | 🔲 Pending |
+| `05-referans-guncelleme.md` | Update Brave-Group-Policy-Reference.md line numbers | 🔲 Pending |
 
-| Component | Policy |
-|-----------|--------|
-| **Major** | Breaking architecture changes, new tier addition |
-| **Minor** | New policies added, significant feature additions |
-| **Patch** | Bug fixes, translation updates, documentation, execution policy fixes |
+Key outcomes:
+- Complete inventory of all 28 Brave+Chromium reference policies vs. 13 implemented
+- Value validation for every policy (DWord ranges, String patterns, MultiString arrays)
+- Clean removal of deprecated CloudPrintProxyEnabled, etc.
+- Reference doc line numbers match current state
+
+---
+
+### Phase 2 — Uygulama / Implementation
+| Prompt | Description | Status |
+|--------|-------------|--------|
+| `06-politika-ekleme-brave.md` | Add 13 missing Brave policies to both scripts | 🔲 Pending |
+
+Adds in priority order:
+1. **Zero user impact, max privacy:** BraveDeAmpEnabled, BraveDebouncingEnabled, BraveGlobalPrivacyControlEnabled, BraveReduceLanguageEnabled, BraveTrackingQueryParametersFilteringEnabled, BraveLocalAIEnabled → Brave Yalnız tier (13→19)
+2. **Default protection levels:** DefaultBraveAdblockSetting, DefaultBraveFingerprintingV2Setting, DefaultBraveHttpsUpgradeSetting, DefaultBraveReferrersSetting, DefaultBraveRemember1PStorageSetting → Temel tier
+3. **Enterprise/control:** EmailAliasesEnabled, BraveSyncUrl → Dengeli tier
+
+Total: 67→80 policies across 4 tiers.
+
+---
+
+### Phase 3 — Kalite & Test / Quality & Testing ✅ **Completed (v2.1.6.0)**
+| Prompt | Description | Status |
+|--------|-------------|--------|
+| `07-pester-test.md` | Pester test suite for EN script | ✅ Completed |
+| `08-pssa-ekleme.md` | PSScriptAnalyzer integration for CI | ✅ Completed |
+
+Deliverables:
+- 16 Pester test files under `Tests/` with ~50–60 It blocks
+- Unit tests: Write-PolicyValue, Level-Selection, Version-Check
+- Integration tests: Registry-Write, -WhatIf mode, admin detection, policy integrity
+- PSScriptAnalyzer rules in CI quality workflow (`Invoke-PSScriptAnalyzer`)
+- Platform matrix: Windows Server 2025, Windows 11 25H2, Windows 10 22H2
+- QA report: `docs/reports/phase-3-kalite-test/`
+- Issue #30 tracked on GitHub
+- Quality badges: test pass rate, code coverage, CI status
+
+---
+
+### Phase 4 — Dokümantasyon/Yaygınlaştırma / Documentation & Distribution
+| Prompt | Description | Status |
+|--------|-------------|--------|
+| `11-politika-katalogu.md` | Create docs/policy-catalog.md with full metadata | 🔲 Pending |
+
+Policy catalog with per-policy: ID, source, tier, min. Chromium, type, default, recommended, risk, ADMX validation date, notes.
+
+---
+
+### Phase 5 — Gelişmiş / Advanced
+| Prompt | Description | Status |
+|--------|-------------|--------|
+| `09-cross-platform-config.md` | Linux JSON + macOS .plist output support | 🔲 Pending |
+| `10-intune-mdm.md` | Intune/MDM deployment guide | 🔲 Pending |
+| `12-web-arayuzu.md` | Web-based policy configurator on index.html | 🔲 Pending |
+| `13-moduler-mimari.md` | Modular architecture (modules/*.psm1 + config.json) | 🔲 Pending |
+
+---
+
+## Versioning Strategy (4-Part)
+
+| Component | Change Type | Example |
+|-----------|-------------|---------|
+| **Version** | Brave major rewrite, platform target change | v1.0.0.0 → v2.0.0.0 |
+| **Major** | Script architecture/breaking change | v1.0.0.0 → v1.1.0.0 |
+| **Minor** | Brave/Chromium upgrade or new policy added | v1.0.0.0 → v1.0.1.0 |
+| **Revision** | Fix, revision, documentation update | v1.0.0.0 → v1.0.0.1 |
 
 **Version Pinning:** Every release explicitly tagged with exact Brave + Chromium version.
 
@@ -102,6 +166,15 @@ Brave Omega's development roadmap — community-driven, lifecycle-first.
 
 ---
 
+## Tracking
+
+All phased work tracked in **GitHub Project #4 — "Brave Omega Project"**:
+- [Project Board](https://github.com/bayraktarozcan/Brave-Omega-Project/projects/4)
+- 6 open issues (#25–#30) mapped to phases
+- Phase completion = issue closure
+
+---
+
 ## Related Pages
 
 - [🤝 Contributing](Contributing) — How to contribute
@@ -115,51 +188,115 @@ Brave Omega's development roadmap — community-driven, lifecycle-first.
 
 <a id="-türkçe"></a>
 
-# 🗺️ Yol Haritası — Planlanan Özellikler ve Kilometre Taşları
+# 🗺️ Yol Haritası — Aşamalı Uygulama Planı
 
-Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü öncelikli.
+Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü öncelikli, 6 aşamalı uygulama planı.
 
 ---
 
 ## Güncel Sürüm
 
-**v2.1.1** — *Çift Sürüm Algılama Düzeltmesi (Brave + Chromium ayrıştırma)* (2026-06-17)
+**v1.0.0.0** — *Prompt Framework Temeli* (2026-07-04)
+
+0. Aşama (Hazırlık) temeli oluşturuldu:
+- 13 sıralı prompt dosyası (`01-surum-guncelleme.md` - `13-moduler-mimari.md`)
+- 4 parçalı sürümleme şeması (version.major.minor.revision)
+- Tüm promptlar `v1.0.0.0` başlangıcında
+- GitHub Proje #4: "Brave Omega Project" (11 öğe: 5 kapalı, 6 açık)
+- Kalite hattı aktif: markdownlint (13 prompt temiz), yamllint, PowerShell sözdizimi
 
 ---
 
-## 🎯 v2.2 — Gelecek
+## 6 Aşamalı Uygulama Planı
 
-| Özellik | Açıklama | Öncelik |
-|---------|----------|---------|
-| **Grup İlkesi Nesnesi (GPO) Dışa Aktarımı** | Politikaları etki alanı dağıtımı için `.pol` olarak dışa aktarma | 🟢 Düşük |
-| **Intune/MDM Entegrasyonu** | Microsoft Intune / MDM platformları için dışa aktarım | 🟢 Düşük |
-| **Zamanlanmış Politika Yenileme** | Politika sapma tespiti için arka plan hizmeti | 🟢 Düşük |
-| **Veri Aktarımı Panosu (Yerel)** | Yerel politika uyumluluk panosu | 🟢 Düşük |
+### Aşama 0 — Hazırlık
+| Prompt | Açıklama | Durum |
+|--------|----------|-------|
+| `01-surum-guncelleme.md` | Brave sürüm referanslarını tüm dosyalarda güncelle | 🔲 Bekliyor |
 
----
-
-## Tamamlanan Kilometre Taşları
-
-| Sürüm | Tarih | Ana Başarı |
-|-------|------|------------|
-| **v2.1.1** | 2026-06-17 | Çift sürüm algılama düzeltmesi (Brave + Chromium ayrıştırma) |
-| **v2.1** | 2026-06-16 | Sürüm algılama, -WhatIf, -Reset, CI/CD ADMX doğrulama hattı |
-| **v2.0** | 2026-06-16 | 4 seviyeli sıkılaştırma sistemi, 4 seviyede 68 politika |
-| **v1.2.2** | 2026-06-13 | Güvenli çalıştırma ilkesi düzeltmesi; tek satırlık iş akışı; terminal animasyonu düzeltmesi |
-| **v1.2.1** | 2026-06-13 | Çeviri eşleme düzeltmesi (22 anahtar); kaynaklar başlığı; lisans bağlantısı |
-| **v1.2** | 2026-06-12 | 10 yeni politika (+143% kapsam); iki dilli açılış sayfası; ADMX doğrulaması |
-| **v1.1** | 2026-06-05 | Hata yönetimi, yedeklemeler, süreç koruyucuları, BraveShieldsDefault kaldırma |
-| **v1.0** | 2026-06-04 | İlk sürüm — 3 katmanlı mimari, 7 politika, iki dilli arayüz |
+Brave (1.92.134), Chromium (150), Windows (11 25H2) referanslarını şuralarda günceller:
+- `Brave Omega/BraveOmega-EN.ps1` — `$ScriptVersion`, `$ValidatedBrave`, `$ValidatedChromium`
+- `Brave Omega/BraveOmega-TR.ps1` — aynı sabitler
+- `README.md`, `index.html`, `CHANGELOG.md`, `Wiki/` dosyaları
+- `.github/workflows/admx-validate.yml` — Chromium sürüm sabiti
 
 ---
 
-## Sürümleme Stratejisi
+### Aşama 1 — Denetim (Paralel 4 Prompt)
+| Prompt | Açıklama | Durum |
+|--------|----------|-------|
+| `02-politika-bosluk-analizi.md` | Politika boşluk analizi — 13 eksik Brave politikasını belirle | 🔲 Bekliyor |
+| `03-politika-deger-dogrulama.md` | Politika değer doğrulama — varsayılanları, aralıkları, ADMX enumlarını doğrula | 🔲 Bekliyor |
+| `04-deprecated-temizlik.md` | 4 kullanımdan kaldırılmış Chromium politikasını kaldır | 🔲 Bekliyor |
+| `05-referans-guncelleme.md` | Brave-Group-Policy-Reference.md satır numaralarını güncelle | 🔲 Bekliyor |
 
-| Bileşen | Politika |
-|---------|----------|
-| **Ana (Major)** | Kırıcı mimari değişiklikleri, yeni katman ekleme |
-| **Alt (Minor)** | Yeni politikalar eklendi, önemli özellik eklemeleri |
-| **Yama (Patch)** | Hata düzeltmeleri, çeviri güncellemeleri, belgelendirme, çalıştırma ilkesi düzeltmeleri |
+Ana çıktılar:
+- 28 Brave+Chromium referans politikasının 13 uygulanana karşı tam envanteri
+- Her politika için değer doğrulaması (DWord aralıkları, String kalıpları, MultiString dizileri)
+- CloudPrintProxyEnabled vb. kullanımdan kaldırılmış politikaların temizlenmesi
+- Referans doküman satır numaralarının güncel durumla eşleşmesi
+
+---
+
+### Aşama 2 — Uygulama
+| Prompt | Açıklama | Durum |
+|--------|----------|-------|
+| `06-politika-ekleme-brave.md` | 13 eksik Brave politikasını her iki betiğe ekle | 🔲 Bekliyor |
+
+Öncelik sırasına göre ekleme:
+1. **Sıfır kullanıcı etkisi, maksimum gizlilik:** BraveDeAmpEnabled, BraveDebouncingEnabled, BraveGlobalPrivacyControlEnabled, BraveReduceLanguageEnabled, BraveTrackingQueryParametersFilteringEnabled, BraveLocalAIEnabled → Brave Yalnız katmanı (13→19)
+2. **Varsayılan koruma seviyeleri:** DefaultBraveAdblockSetting, DefaultBraveFingerprintingV2Setting, DefaultBraveHttpsUpgradeSetting, DefaultBraveReferrersSetting, DefaultBraveRemember1PStorageSetting → Temel katmanı
+3. **Kurumsal/kontrol:** EmailAliasesEnabled, BraveSyncUrl → Dengeli katmanı
+
+Toplam: 67→80 politika, 4 katmanda.
+
+---
+
+### Aşama 3 — Kalite & Test ✅ **Tamamlandı (v2.1.6.0)**
+| Prompt | Açıklama | Durum |
+|--------|----------|-------|
+| `07-pester-test.md` | EN betiği için Pester test takımı | ✅ Tamamlandı |
+| `08-pssa-ekleme.md` | CI'a PSScriptAnalyzer entegrasyonu | ✅ Tamamlandı |
+
+Teslimatlar:
+- `Tests/` altında 16 Pester test dosyası, ~50–60 It bloğu
+- Birim testleri: Write-PolicyValue, Level-Selection, Version-Check
+- Entegrasyon testleri: Registry-Write, -WhatIf modu, yönetici algılama, politika bütünlüğü
+- CI kalite iş akışında PSScriptAnalyzer kuralları (`Invoke-PSScriptAnalyzer`)
+- Platform matrisi: Windows Server 2025, Windows 11 25H2, Windows 10 22H2
+- QA raporu: `docs/reports/phase-3-kalite-test/`
+- GitHub'da Issue #30 ile takip
+- Kalite rozetleri: test geçme oranı, kod kapsamı, CI durumu
+
+---
+
+### Aşama 4 — Dokümantasyon/Yaygınlaştırma
+| Prompt | Açıklama | Durum |
+|--------|----------|-------|
+| `11-politika-katalogu.md` | docs/policy-catalog.md oluştur — tam meta veriyle | 🔲 Bekliyor |
+
+Politika başına: ID, kaynak, katman, min. Chromium, tür, varsayılan, önerilen, risk, ADMX doğrulama tarihi, notlar.
+
+---
+
+### Aşama 5 — Gelişmiş
+| Prompt | Açıklama | Durum |
+|--------|----------|-------|
+| `09-cross-platform-config.md` | Linux JSON + macOS .plist çıktı desteği | 🔲 Bekliyor |
+| `10-intune-mdm.md` | Intune/MDM dağıtım kılavuzu | 🔲 Bekliyor |
+| `12-web-arayuzu.md` | Web tabanlı politika yapılandırıcı (index.html üzerinde) | 🔲 Bekliyor |
+| `13-moduler-mimari.md` | Modüler mimari (modules/*.psm1 + config.json) | 🔲 Bekliyor |
+
+---
+
+## Sürümleme Stratejisi (4 Parçalı)
+
+| Bileşen | Değişiklik Türü | Örnek |
+|---------|-----------------|-------|
+| **Version** | Brave major yeniden yazımı, hedef platform değişikliği | v1.0.0.0 → v2.0.0.0 |
+| **Major** | Betik mimarisi/kırılım değişikliği | v1.0.0.0 → v1.1.0.0 |
+| **Minor** | Brave/Chromium yükseltmesi veya yeni politika eklendi | v1.0.0.0 → v1.0.1.0 |
+| **Revision** | Düzeltme, revizyon, doküman güncellemesi | v1.0.0.0 → v1.0.0.1 |
 
 **Sürüm Sabitleme:** Her sürüm, tam Brave + Chromium sürümüyle açıkça etiketlenir.
 
@@ -211,6 +348,15 @@ Brave Omega geliştirme yol haritası — topluluk odaklı, yaşam döngüsü ö
 | 🔀 **PR Gönderme** | Kod tabanına doğrudan katkı |
 | 💬 **Tartışmalar** | Uzun biçimli tasarım tartışmaları |
 | 🌐 **Çeviriler** | Dil desteğini genişletme |
+
+---
+
+## Takip
+
+Tüm aşamalı çalışmalar **GitHub Proje #4 — "Brave Omega Project"** ile takip edilir:
+- [Proje Panosu](https://github.com/bayraktarozcan/Brave-Omega-Project/projects/4)
+- 6 açık issue (#25–#30) aşamalara eşlenmiş
+- Aşama tamamlanması = issue kapanışı
 
 ---
 
