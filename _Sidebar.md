@@ -1,4 +1,4 @@
-﻿# 🦁 Brave Omega Wiki
+# 🦁 Brave Omega Wiki
 
 ## 🇬🇧 English
 
