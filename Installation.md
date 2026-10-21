@@ -15,7 +15,7 @@ Complete installation guide for Brave Omega v3.1.0.0 (V3 version-agnostic — al
 | ------------- | --------- | ------------- |
 | **Operating System** | Windows 11 26H2 (build 26300.9550) | Windows 11 26H2 (latest stable) |
 | **Brave Browser** | 1.91.x | Latest stable ([brave.com/download](https://brave.com/download)) |
-| **PowerShell** | 5.1 | PowerShell 7.6.6 (5.1+ built into Windows 11 also supported) |
+| **PowerShell** | 5.1 | PowerShell 7.6.7 (5.1+ built into Windows 11 also supported) |
 | **Privileges** | Administrator | Administrator |
 | **Disk Space** | 1 MB | 5 MB (for backups) |
 
@@ -218,7 +218,7 @@ BRAVE OMEGA PROJECT/
 │   ├── ISSUE_TEMPLATE/                    Bug and feature request forms
 │   ├── dependabot.yml                     Dependency update schedule
 │   ├── linters/                           Shared markdownlint / yamllint config
-│   └── workflows/                         CI/CD workflows (10 files)
+│   └── workflows/                         CI/CD workflows (11 files)
 ├── ADMX/
 │   ├── ADMX-Validate.ps1                  Policy cross-reference validator
 │   ├── Brave.admx                         Brave ADMX policy template
@@ -291,7 +291,7 @@ Brave Omega v3.1.0.0 için tam kurulum kılavuzu (V3 sürüm-bağımsız — tü
 | ------------ | --------- | ---------- |
 | **İşletim Sistemi** | Windows 11 26H2 (derleme 26300.9550) | Windows 11 26H2 (en güncel kararlı) |
 | **Brave Browser** | 1.91.x | En güncel kararlı ([brave.com/download](https://brave.com/download)) |
-| **PowerShell** | 5.1 | PowerShell 7.6.6 (Windows 11 ile gelen 5.1+ da desteklenir) |
+| **PowerShell** | 5.1 | PowerShell 7.6.7 (Windows 11 ile gelen 5.1+ da desteklenir) |
 | **Ayrıcalık** | Yönetici | Yönetici |
 | **Disk Alanı** | 1 MB | 5 MB (yedekler için) |
 
@@ -495,7 +495,7 @@ BRAVE OMEGA PROJECT/
 │   ├── ISSUE_TEMPLATE/                    Hata ve özellik talebi formları
 │   ├── dependabot.yml                     Bağımlılık güncelleme takvimi
 │   ├── linters/                           Paylaşılan markdownlint / yamllint yapılandırması
-│   └── workflows/                         CI/CD iş akışları (10 dosya)
+│   └── workflows/                         CI/CD iş akışları (11 dosya)
 ├── ADMX/
 │   ├── ADMX-Validate.ps1                  Politika çapraz referans doğrulayıcı
 │   ├── Brave.admx                         Brave ADMX politika şablonu
