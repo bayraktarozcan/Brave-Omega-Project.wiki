@@ -15,7 +15,7 @@
 | ------------- | -------- |
 | **OS** | Windows 11 (latest stable 26H2 build recommended) |
 | **Browser** | **Brave Browser — latest stable** ([brave.com/download](https://brave.com/download)) |
-| **PowerShell** | 5.1+ (included with Windows 11; PowerShell 7.6.7 recommended) |
+| **PowerShell** | 5.1+ (included with Windows 11; PowerShell 7.6.8 recommended) |
 | **Privileges** | **Administrator** (required for HKLM registry writes) |
 | **Execution Policy** | Handled automatically via `-ExecutionPolicy Bypass` flag |
 
@@ -115,7 +115,7 @@ cd "C:\Users\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > Keep `config.json` and the `Profiles/` folder next to `BraveOmega.ps1`.
-> The 149 policies live in those files, not in the script — see
+> The 150 policies live in those files, not in the script — see
 > [Installation §2](Installation#2-navigate-to-project-folder). Running a
 > lone copy of the `.ps1` fails before applying anything.
 
@@ -133,7 +133,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1"
 
 ### 5. Verify
 
-Navigate to `brave://policy` in Brave — all policies (50 for Essential level) should show as **Active**.
+Navigate to `brave://policy` in Brave — all policies (51 for Essential level) should show as **Active**.
 
 ---
 
@@ -143,7 +143,7 @@ Navigate to `brave://policy` in Brave — all policies (50 for Essential level) 
 | ------- | -------- |
 | **1. Pre-flight** | Detects running Brave, prompts continue/cancel |
 | **2. Backup** | Creates timestamped `.reg` backup of HKLM policy hive |
-| **3. Apply** | Writes policies across 3 tiers based on selected level (24/50/81/121/149) |
+| **3. Apply** | Writes policies across 3 tiers based on selected level (25/51/82/122/150) |
 | **4. Summary** | Per-category success/failure counters + rollback info |
 | **5. Cleanup** | Exits cleanly — no residual processes |
 
@@ -202,7 +202,7 @@ Each file carries a timestamp (e.g. `HKLM_BravePolicy_20260613_120000.reg`).
 | ------------ | --------- |
 | **İşletim Sistemi** | Windows 11 (önerilen: en güncel kararlı 26H2 derlemesi) |
 | **Tarayıcı** | **Brave Browser — en güncel kararlı** ([brave.com/download](https://brave.com/download)) |
-| **PowerShell** | 5.1+ (Windows 11 ile birlikte gelir; PowerShell 7.6.7 önerilir) |
+| **PowerShell** | 5.1+ (Windows 11 ile birlikte gelir; PowerShell 7.6.8 önerilir) |
 | **Ayrıcalık** | **Yönetici** (HKLM kayıt defteri yazmaları için gerekli) |
 | **Çalıştırma İlkesi** | `-ExecutionPolicy Bypass` bayrağı ile otomatik olarak yönetilir |
 
@@ -303,7 +303,7 @@ cd "C:\Users\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > `config.json` dosyasını ve `Profiles/` klasörünü `BraveOmega.ps1`'in yanında
-> tutun. 149 politika bu dosyalarda durur, betiğin içinde değil — bkz.
+> tutun. 150 politika bu dosyalarda durur, betiğin içinde değil — bkz.
 > [Kurulum §2](Installation#2-proje-klasörüne-git). Betiğin yalnız başına
 > kopyalanmış hâli hiçbir şey uygulamadan hata verip durur.
 
@@ -321,7 +321,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1"
 
 ### 5. Doğrula
 
-Brave'de `brave://policy` adresine git — tüm politikalar (Temel seviyede 50) **Etkin** olarak görünmelidir.
+Brave'de `brave://policy` adresine git — tüm politikalar (Temel seviyede 51) **Etkin** olarak görünmelidir.
 
 ---
 
@@ -331,7 +331,7 @@ Brave'de `brave://policy` adresine git — tüm politikalar (Temel seviyede 50) 
 | ------- | ------- |
 | **1. Ön Kontrol** | Çalışan Brave'i tespit eder, devam/iptal istemi gösterir |
 | **2. Yedekleme** | HKLM politika kovasının zaman damgalı `.reg` yedeğini oluşturur |
-| **3. Uygulama** | Seçilen seviyeye göre 3 katmanda politikaları yazar (24/50/81/121/149) |
+| **3. Uygulama** | Seçilen seviyeye göre 3 katmanda politikaları yazar (25/51/82/122/150) |
 | **4. Özet** | Kategori bazında başarı/hata sayaçları + geri alma bilgisi |
 | **5. Temizlik** | Artık süreç bırakmadan temiz çıkış |
 
