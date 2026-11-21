@@ -70,7 +70,7 @@ reg import "$env:TEMP\BravePolicyBackup\HKLM_BravePolicy_20260613_120000.reg"
 - Backup includes full HKLM policy hive state
 - Restore is atomic and complete
 
-### 5. Execution Policy Safety (v1.2.2+)
+### 5. Execution Policy Safety (V1.2.2+)
 
 ```powershell
 # Single-command bypass — no persistence
@@ -100,7 +100,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -WhatIf
 PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Reset
 ```
 
-- Removes all 150 policies from HKLM, HKCU, and Omaha GUIDs
+- Removes all 149 policies from HKLM, HKCU, and Omaha GUIDs
 - Cleans up empty registry keys automatically
 - Respects -WhatIf silently
 
@@ -136,7 +136,7 @@ reg import "$env:TEMP\BravePolicyBackup\HKLM_BravePolicy_20260613_120000.reg"
 # 3. Restart Brave
 ```
 
-### Manual Rollback (if backup lost)
+### Manual Rollback (İf Backup Lost)
 
 ```powershell
 # Remove HKLM policies
@@ -290,7 +290,7 @@ reg import "$env:TEMP\BravePolicyBackup\HKLM_BravePolicy_20260613_120000.reg"
 - Yedek, tam HKLM politika kovası durumunu içerir
 - Geri yükleme atomik ve eksiksizdir
 
-### 5. Çalıştırma İlkesi Güvenliği (v1.2.2+)
+### 5. Çalıştırma İlkesi Güvenliği (V1.2.2+)
 
 ```powershell
 # Tek komutla bypass — kalıcılık yok
@@ -320,7 +320,7 @@ PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -WhatIf
 PowerShell -ExecutionPolicy Bypass -File ".\BraveOmega.ps1" -Reset
 ```
 
-- 150 politikanın tümünü HKLM, HKCU ve Omaha GUID'lerinden kaldırır
+- 149 politikanın tümünü HKLM, HKCU ve Omaha GUID'lerinden kaldırır
 - Boş kayıt defteri anahtarlarını otomatik temizler
 - -WhatIf'e sessizce saygı duyar
 
@@ -356,7 +356,7 @@ reg import "$env:TEMP\BravePolicyBackup\HKLM_BravePolicy_20260613_120000.reg"
 # 3. Brave'i yeniden başlat
 ```
 
-### Manuel Geri Alma (yedek kaybolursa)
+### Manuel Geri Alma (Yedek Kaybolursa)
 
 ```powershell
 # HKLM politikalarını kaldır
@@ -391,7 +391,7 @@ Get-Item "HKCU:\Software\BraveSoftware\Update\ClientState\*" | ForEach-Object {
 
 | Kontrol | Yöntem |
 | --------- | -------- |
-| Tüm politikalar etkin | `brave://policy` → 150 politikanın tümü **Etkin** gösteriyor (Katı seviye; Temel'de 51, Dengeli'de 82; Chrome koşuları `chrome://policy` kullanır) |
+| Tüm politikalar etkin | `brave://policy` → 149 politikanın tümü **Etkin** gösteriyor (Katı seviye; Temel'de 51, Dengeli'de 82; Chrome koşuları `chrome://policy` kullanır) |
 | Kayıt defteri yazıldı | `Get-ItemProperty HKLM:\SOFTWARE\Policies\BraveSoftware\Brave` |
 | Yedek oluşturuldu | `HKLM_BravePolicy_*.reg` ve `HKCU_BraveSoftware_*.reg` `%TEMP%\BravePolicyBackup` içinde mevcut |
 | Çıktıda hata yok | Betik kod 0 ile çıkıyor, `[ERROR]` satırı yok |
