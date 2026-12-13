@@ -1,4 +1,4 @@
-﻿<a id="-english"></a>
+<a id="-english"></a>
 # Rejected & Removed Policies Database
 
 > **Brave Omega Project** — Community Edition
