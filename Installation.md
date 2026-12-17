@@ -63,7 +63,7 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > **Run the script from inside the `Brave-Omega` folder, with its data files
-> next to it.** `BraveOmega.ps1` is the entry point, but the 148 policies are
+> next to it.** `BraveOmega.ps1` is the entry point, but the 209 policies are
 > not written inside the script — they are read at startup from
 > `BraveOmega.ps1`'s own folder:
 >
@@ -221,7 +221,7 @@ BRAVE OMEGA PROJECT/
 │   ├── ISSUE_TEMPLATE/                    Bug and feature request forms
 │   ├── dependabot.yml                     Dependency update schedule
 │   ├── linters/                           Shared markdownlint / yamllint config
-│   └── workflows/                         CI/CD workflows (13 files)
+│   └── workflows/                         CI/CD workflows (14 files)
 ├── ADMX/
 │   ├── ADMX-Validate.ps1                  Policy cross-reference validator
 │   ├── Brave.admx                         Brave ADMX policy template
@@ -250,7 +250,7 @@ BRAVE OMEGA PROJECT/
 │   ├── Wiki-Sync.ps1                      Wiki projection sync
 │   ├── Release.ps1                        Release automation
 │   └── Mojibake-Scan.py                   Character-integrity scanner
-├── Tests/                                 Pester suite (latest release; 53 test files + 2 helpers)
+├── Tests/                                 Pester suite (latest release; 54 test files + 2 helpers)
 ├── Wiki/                                  Wiki source of truth (15 pages)
 ├── index.html                             Landing page (GitHub Pages)
 ├── AGENTS.md                              Agent and contributor rules
@@ -343,7 +343,7 @@ cd "$env:USERPROFILE\Downloads\Brave-Omega"
 
 > [!IMPORTANT]
 > **Betigi, veri dosyaları yanında olacak şekilde `Brave-Omega` klasörünün
-> içinden çalıştırın.** `BraveOmega.ps1` giriş noktasıdır, ancak 148 politika
+> içinden çalıştırın.** `BraveOmega.ps1` giriş noktasıdır, ancak 209 politika
 > betiğin içine gömülü değildir — çalışma anında betiğin kendi klasöründeki
 > dosyalardan okunur:
 >
@@ -502,7 +502,7 @@ BRAVE OMEGA PROJECT/
 │   ├── ISSUE_TEMPLATE/                    Hata ve özellik talebi formları
 │   ├── dependabot.yml                     Bağımlılık güncelleme takvimi
 │   ├── linters/                           Paylaşılan markdownlint / yamllint yapılandırması
-│   └── workflows/                         CI/CD iş akışları (13 dosya)
+│   └── workflows/                         CI/CD iş akışları (14 dosya)
 ├── ADMX/
 │   ├── ADMX-Validate.ps1                  Politika çapraz referans doğrulayıcı
 │   ├── Brave.admx                         Brave ADMX politika şablonu
